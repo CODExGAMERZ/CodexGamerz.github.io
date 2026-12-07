@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-dark: #050505;
+  --color-brand-maroon: #50000A;
+  --color-brand-red: #B91C1C;
+  --color-brand-accent: #FF0033;
+
+  --font-inter: 'Inter', sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-scan: scan 2s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
 @layer base {
   body {
     font-family: 'Inter', sans-serif;
@@ -7,18 +24,23 @@
     color: #FFFFFF;
     overflow-x: hidden;
   }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Inter', sans-serif;
+  }
+
   body::before {
     content: '';
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: radial-gradient(circle at 50% 0%, #1a0505 0%, transparent 40%),
-                radial-gradient(circle at 80% 80%, #0f0000 0%, transparent 30%);
+    background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(127, 29, 29, 0.16) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 45% at 85% 90%, rgba(80, 0, 10, 0.14) 0%, transparent 65%);
     pointer-events: none;
     z-index: 0;
   }
 
   /* Scrollbar */
-  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: #050505; }
   ::-webkit-scrollbar-thumb { background: #B91C1C; border-radius: 3px; }
 }
@@ -32,7 +54,7 @@
     60% { transform: translate(2px, 2px); }
     80% { transform: translate(2px, -2px); }
   }
-  
+
   .glitch-text { position: relative; }
   .glitch-text::before, .glitch-text::after {
     content: attr(data-text);
@@ -65,20 +87,6 @@
     50% { transform: translateY(-20px); }
   }
 
-  /* Fade In Animations */
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeInLeft {
-    from { opacity: 0; transform: translateX(-40px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes fadeInRight {
-    from { opacity: 0; transform: translateX(40px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
   /* Marquee */
   @keyframes marquee {
     0% { transform: translateX(0); }
@@ -87,67 +95,69 @@
 
   /* Typing cursor blink */
   @keyframes blink {
-    from, to { border-color: transparent; }
-    50% { border-color: #B91C1C; }
+    from, to { border-color: transparent; background-color: transparent; }
+    50% { border-color: #B91C1C; background-color: #B91C1C; }
   }
 
-  /* Card hover glow */
+  /* Card hover glow & 3D Depth */
   .card-glow {
     position: relative;
-    transition: all 0.3s ease;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
   .card-glow:hover {
-    box-shadow: 0 0 25px rgba(185, 28, 28, 0.22);
+    box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.85), 0 0 28px rgba(185, 28, 28, 0.24);
     border-color: rgba(185, 28, 28, 0.45) !important;
+  }
+
+  .tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .tilt-layer-1 {
+    transform: translateZ(14px);
+    transform-style: preserve-3d;
+  }
+  .tilt-layer-2 {
+    transform: translateZ(26px);
+    transform-style: preserve-3d;
+  }
+  .tilt-layer-3 {
+    transform: translateZ(36px);
+    transform-style: preserve-3d;
   }
 
   /* Contribution grid cell */
   .contrib-cell {
     width: 12px; height: 12px;
     border-radius: 2px;
-    transition: all 0.3s;
+    transition: all 0.25s;
   }
   .contrib-cell:hover {
     transform: scale(1.8);
     box-shadow: 0 0 8px rgba(185, 28, 28, 0.6);
   }
 
-  /* Skill bar animation */
-  .skill-bar-fill {
-    transition: width 1.5s ease-out;
-    width: 0;
-  }
-  .skill-bar-fill.animated { width: var(--fill-width); }
-
   /* Reveal on scroll */
   .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease-out;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
   }
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* 3D Tilt */
-  @media (hover: hover) {
-    .tilt-card {
-      transform-style: preserve-3d;
-      transition: transform 0.3s;
-    }
-  }
-
   /* Nav glassmorphism */
   .nav-glass {
-    background: rgba(5, 5, 5, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(5, 5, 5, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
   /* Gradient text */
   .gradient-text {
-    background: linear-gradient(to right, #EF4444, #B91C1C, #7F1D1D);
+    background: linear-gradient(to right, #EF4444, #B91C1C, #991B1B);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -161,8 +171,8 @@
 
   /* Pulse ring for avatar */
   @keyframes pulseRing {
-    0% { transform: scale(1); opacity: 1; }
-    100% { transform: scale(2); opacity: 0; }
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.9); opacity: 0; }
   }
 
   .pulse-ring::before {
@@ -171,14 +181,7 @@
     inset: -4px;
     border: 2px solid #B91C1C;
     border-radius: 50%;
-    animation: pulseRing 2s ease-out infinite;
-  }
-
-  /* Repo language dot */
-  .lang-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    display: inline-block;
+    animation: pulseRing 2.2s ease-out infinite;
   }
 
   /* Terminal cursor blink */
@@ -200,6 +203,29 @@
     bottom: 0;
     width: 2px;
     background: linear-gradient(to bottom, #B91C1C, transparent);
+  }
+
+  /* 3D Perspective frame */
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow,
+  .animate-pulse-slow,
+  .pulse-ring::before,
+  .terminal-cursor {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
 

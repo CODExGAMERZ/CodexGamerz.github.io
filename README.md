@@ -1,24 +1,24 @@
-# ⚡ Aryan (CODExGAMERZ) — Portfolio
+# ⚡ Aryan (CODExGAMERZ) — Interactive 3D Portfolio
 
-A premium, dark-themed developer portfolio website built using **React, Vite, and Vanilla CSS** with smooth animations and modular components.
+An interactive, obsidian-and-crimson **3D developer portfolio** built with **React 19, Three.js (WebGL), Tailwind CSS v4, and Vite 8**, featuring real-time GPU shader scenes, 3D data visualizations, and adaptive performance controls.
 
 🔗 **Live:** [codexgamerz.github.io](https://codexgamerz.github.io)
 
 ---
 
-## ✨ Design & Features
+## ✨ 3D Experience & Features
 
 | Feature | Description |
 |---|---|
-| 🌑 **Dark Glassmorphism** | Deep obsidian dark theme with layered glass cards, ambient dark-red glows, and subtle grid overlays |
-| 🗂️ **Responsive Grid & Toggle** | Projects grid initially showing exactly 3 featured cards with a smooth "Show More" / "Show Less" toggle to view the full list |
-| 📊 **Dynamic Counters** | Stats count up with eased animations when they scroll into view, pulling project lengths and GitHub API stats dynamically |
-| 🔄 **Scroll Reveal** | Intersection Observer–powered staggered fade-in reveals across all sections |
-| 📱 **Flexible & Responsive** | Fluid, responsive layouts built for all screen sizes (from 375px mobile up to ultrawide desktop) with clean vertical flow and no horizontal overflow |
-| 📆 **Date-Aligned Contribution Graph** | Custom, date-aware contribution graph that pads weeks timezone-independently, vertically aligning columns, hiding future days, and placing month labels dynamically |
-| ⚡ **Live GitHub Activity Timeline** | Real-time, timezone-independent feed mapping push events, watches, forks, and repository creations directly from the GitHub events API |
-| 🎨 **Modern Typography** | Outfit (headings), Inter (body), and JetBrains Mono (code/tags) via Google Fonts |
-| 🖱️ **Micro-Animations** | Responsive 3D hover tilt effects, hover lift transitions, animated availability badges, typing subtitle carousel, and marquee tech strips |
+| 🌌 **3D Horizon Wave Backdrop** | Custom GLSL wireframe terrain wave and deep-space ember motes reacting smoothly to scroll progress and pointer movement (`NeuralBackground3D`) |
+| 🔮 **Interactive 3D Neural Core** | Drag-to-orbit faceted obsidian/crimson polyhedral core with gyroscopic rings and orbiting data nodes paired with an expanded 3D-tilted Creator ID Card (`HeroCore3D`) |
+| 🎠 **3D Spatial Project Stage** | Curved 3D perspective carousel for all 23 builds with category filtering, instant search, drag/swipe, keyboard arrow navigation, and side-card selection (`ProjectStage3D`) |
+| 🕸️ **3D Skill Constellation** | Fibonacci-sphere 3D node graph of languages, AI/DL frameworks, and infra tools — drag to spin and click any node to filter matching projects (`TechConstellation3D`) |
+| 🏙️ **3D Contribution Voxel City** | Single-draw-call `InstancedMesh` 3D skyline of GitHub contributions with camera presets (`Isometric`, `Skyline`, `Top View`), raycast pillar inspection HUD, year switching, and a `3D City` / `2D Grid` toggle (`ContributionCity3D`) |
+| 💻 **3D Interactive Terminal** | Tabbed (`profile`, `runtime`, `telemetry`) obsidian terminal with rAF-damped 3D tilt and dynamic live counters (`InteractiveTerminal`) |
+| 📡 **3D Contact Beacon** | Pulsing wireframe globe and orbital signal rings framing the contact section (`ContactBeacon3D`) |
+| ⚡ **Adaptive 3D / 2D Mode** | Navbar `3D On` / `2D` toggle persisted in `localStorage`, automatic `IntersectionObserver` loop pausing off-screen, device tier scaling, and full `prefers-reduced-motion` support |
+| 📅 **Live GitHub Sync** | Auto-polling GitHub profile stats, recent public events timeline, and date-aligned contribution calendar with resilient multi-source fallbacks (`useGitHubData`) |
 
 ---
 
@@ -26,41 +26,72 @@ A premium, dark-themed developer portfolio website built using **React, Vite, an
 
 ```
 CodexGamerz.github.io/
-├── docs/           ← Production-built assets (HTML, CSS, JS) served on GitHub Pages
-├── public/         ← Static public assets (icons, SVG maps)
-├── src/            ← React source code
-│   ├── components/ ← Inline sub-components & custom SVGs (Icons.jsx)
-│   ├── hooks/      ← Custom hooks (use3DTilt.js, useIntersectionObserver.js)
-│   ├── App.css     ← App container styles
-│   ├── App.jsx     ← Main monolithic application controller, configuration, and data arrays
-│   ├── index.css   ← Premium CSS variables, styling framework, and keyframe animations
-│   └── main.jsx    ← React DOM entry point
-├── index.html      ← Entry template
-├── package.json    ← Scripts and dependencies
-└── README.md       ← You are here
+├── docs/                              ← Production-built assets (HTML, CSS, JS) served on GitHub Pages
+├── public/                            ← Static public assets (favicon, SVG maps)
+├── src/
+│   ├── components/
+│   │   ├── Cards.jsx                  ← Multi-layer 3D tilt cards (ProjectCard, InterestCard)
+│   │   ├── Icons.jsx                  ← Custom SVG icon components
+│   │   ├── InteractiveTerminal.jsx    ← 3D-tilted tabbed developer terminal
+│   │   └── ProjectStage3D.jsx         ← 3D curved perspective project carousel
+│   ├── data/
+│   │   ├── githubFallback.js          ← Offline snapshot & fallback activity/contribution data
+│   │   ├── projects.jsx               ← 23 project entries & category definitions
+│   │   └── skills.jsx                 ← Tech stack categories, logos, marquee items, interests
+│   ├── hooks/
+│   │   ├── use3DTilt.js               ← rAF-damped 3D perspective tilt & dynamic glare hook
+│   │   ├── useGitHubData.js           ← Live GitHub stats, events, and contributions polling
+│   │   └── useIntersectionObserver.js ← Scroll-reveal observer with reduced-motion support
+│   ├── three/
+│   │   ├── ContactBeacon3D.jsx        ← Wireframe signal globe for the Contact section
+│   │   ├── ContributionCity3D.jsx     ← InstancedMesh 3D contribution bar skyline + raycaster
+│   │   ├── HeroCore3D.jsx             ← Interactive drag-to-orbit 3D Neural Core
+│   │   ├── NeuralBackground3D.jsx     ← GLSL 3D horizon wave & ember dust shader backdrop
+│   │   ├── TechConstellation3D.jsx    ← Projected 3D skill sphere & interactive node graph
+│   │   ├── dispose.js                 ← WebGL capability detection, renderer setup & GPU disposal
+│   │   └── usePerformanceTier.js      ← Device tiering, reduced-motion, and 3D/2D mode state
+│   ├── App.jsx                        ← Application layout, lazy-loaded 3D scenes & section wiring
+│   ├── index.css                      ← Tailwind CSS v4 @theme tokens, 3D depth layers & keyframes
+│   └── main.jsx                       ← React DOM entry point
+├── index.html                         ← Entry template & Google Fonts (Outfit, Inter, JetBrains Mono)
+├── package.json                       ← Scripts and dependencies
+├── vite.config.js                     ← Vite 8 config (builds to docs/ with vendor-three chunking)
+└── README.md                          ← You are here
 ```
 
 ---
 
 ## 🚀 Sections
 
-1. **Hero** — Animated gradient name, typing role subtitle, availability badge, live GitHub followers/repos stats, and interactive profile card
-2. **About** — Mono terminal profile code mock + dynamically calculated stat counters (Total Built, AI/ML Systems, Live Demos)
-3. **Projects** — 23 featured builds displayed in a clean, categorized, and searchable responsive grid
-4. **Tech Stack** — Categorized languages, AI/DL frameworks, and developer tools in hoverable pill layouts
-5. **Contribution Graph** — Date-padded activity grid displaying live-aligned code contributions
-6. **Activity Timeline** — Vertical timeline list of recent public GitHub events
-7. **Interests** — Research focus cards highlighting technical areas of expertise
-8. **Contact** — Signature quote, email copy utility, and links to GitHub & Instagram
+1. **Hero** — Headline, typing role subtitle, availability badge, live GitHub repos/followers/following counters, frameless drag-to-orbit **3D Neural Core**, and expanded **Creator ID Card**
+2. **About** — Interactive tabbed **3D Terminal** (`developer.js`, `runtime.json`, `telemetry.sh`) + dynamically computed build/AI/demo counters
+3. **Projects & Builds** — Interactive **3D Spatial Stage** carousel across 23 featured builds with search and category filters
+4. **Tech Stack** — Clickable **3D Skill Constellation** sphere, categorized pill cards, and quick-filter tech icons
+5. **Contribution Graph** — Toggleable **3D Voxel Cityscape** and **2D Calendar Grid** with live hover inspection HUD and year selector
+6. **Activity Timeline** — Live vertical timeline of recent public GitHub commits, stars, forks, and repo creations
+7. **Research Interests** — Multi-layer 3D tilt cards highlighting core AI/ML and systems focus areas
+8. **Contact** — 3D wireframe signal beacon backdrop, GitHub/Instagram cards, one-click handle copy (`CODExGAMERZ`), and signature quote
 
 ---
 
 ## 🛠️ Tech Used
 
-- **React** — Component-driven architecture, state management, hooks
-- **Vite** — High-performance frontend bundler
-- **CSS3** — Custom variables, backdrop filters, CSS Grid, Flexbox, custom animations
-- **JavaScript** — Intersection Observer, 3D card tilt tracking, and date-padded contribution API processing
+- **React 19** — Component architecture, hooks, `React.lazy` + `Suspense` code-splitting
+- **Three.js (`^0.184.0`)** — Custom GLSL shaders, `InstancedMesh` rendering, `Raycaster` picking, and lifecycle/GPU resource management
+- **Tailwind CSS v4** — `@theme` design tokens, glassmorphism, and responsive layout utilities
+- **Vite 8** — Fast dev server with HMR and chunked production builds targeting `docs/`
+- **Iconify (`@iconify/react`)** — Vector iconography alongside custom SVG icons
+
+---
+
+## 🧑‍💻 Local Development
+
+```bash
+npm install
+npm run dev      # Start local Vite dev server
+npm run lint     # Run ESLint
+npm run build    # Build production bundle into docs/
+```
 
 ---
 
@@ -71,11 +102,11 @@ CodexGamerz.github.io/
 | 1 | **Homogenous (v4.2.7)** — Enterprise-grade, local-first agentic CLI coding assistant uniting offline LLMs & 11 cloud inference engines with zero-leak AES-256-GCM security, 10 autonomous tools, 60 FPS streaming, and MCP v1.29 SDK | CLI / AI | [Repo](https://github.com/CODExGAMERZ/homogenous) |
 | 2 | **LogicScope** — VS Code extension rendering real-time DSA recursion trees, Mermaid.js flowcharts, and UML class hierarchies | Dev Tool | [Repo](https://github.com/CODExGAMERZ/LogicScope) · [Demo](https://logicscope.vercel.app/) |
 | 3 | **B.Tech-AI-Tutor-7B** — Fine-tuned academic study tutor built on top of Qwen-2.5-7B-Instruct, optimized for Colab training & local GGUF running | AI / ML | [Repo](https://github.com/CODExGAMERZ/B.Tech-AI-Tutor-7B) |
-| 4 | **LinguistReport** — Advanced NLP linguistic text profiler (human vs. AI text) and publication-quality Word (.docx) report generator | Dev Tool | [Repo](https://github.com/CODExGAMERZ/LinguistReport) |
+| 4 | **LinguistReport** — Advanced NLP linguistic text profiler and publication-quality Word (.docx) report generator | Dev Tool | [Repo](https://github.com/CODExGAMERZ/LinguistReport) |
 | 5 | **scaffold-agent-skill** — Interactive CLI scaffolding utility to generate AI agent skills, plugins, and server stubs for Claude, OpenAI, and Gemini | Dev Tool / CLI | [Repo](https://github.com/CODExGAMERZ/create-agent-skill) |
 | 6 | **DataMind AI** — Client-first Android app for research paper summarization and gamified stats sync using Jetpack Compose and Supabase | AI / ML | [Repo](https://github.com/CODExGAMERZ/DataMind-ai) |
 | 7 | **SentinelRAG** — Local-first hybrid RAG CLI and Python engine indexing local Markdown/PDF files with LangGraph orchestration and Qdrant | AI / ML | [Repo](https://github.com/CODExGAMERZ/SentinelRAG) |
-| 8 | **JarvisRAG** — Local-first RAG application with FastAPI backend, FAISS vector store, local embeddings, and a stunning browser dashboard | AI / ML | [Repo](https://github.com/CODExGAMERZ/JarvisRAG) |
+| 8 | **JarvisRAG** — Local-first RAG application with FastAPI backend, FAISS vector store, local embeddings, and a browser dashboard | AI / ML | [Repo](https://github.com/CODExGAMERZ/JarvisRAG) |
 | 9 | **DataPrism** — Offline VS Code extension for dataset exploration & quality profiling | Dev Tool | [Repo](https://github.com/CODExGAMERZ/DataPrism) · [Demo](https://dataprismext.vercel.app/) |
 | 10 | **ModelSight** — Local-first ML training monitor & VS Code dashboard | Dev Tool | [Repo](https://github.com/CODExGAMERZ/Model-Sight) · [Demo](https://modelsight.vercel.app/) |
 | 11 | **Hybrid AI Chatbot** — Semantic memory + self-learning pipeline | AI / ML | [Repo](https://github.com/CODExGAMERZ/chatbot-ai) |
@@ -90,7 +121,7 @@ CodexGamerz.github.io/
 | 20 | **FocusFlow** — Task stopwatch & analytics | Web App | [Repo](https://github.com/CODExGAMERZ/focusflow) · [Demo](https://focusflow-tv.vercel.app/) |
 | 21 | **WebNotes** — Programming knowledge hub | Web App | [Repo](https://github.com/CODExGAMERZ/WebNotes) · [Demo](https://webynotes.netlify.app/) |
 | 22 | **CineFinder** — Movie discovery engine | Web App | [Repo](https://github.com/CODExGAMERZ/Movie) |
-| 23 | **QR Code Generator** — CLI with wizard & preview | CLI | [Repo](https://github.com/CODExGAMERZ/QrCODE-GENRATOR) |
+| 23 | **QR Code Generator CLI** — CLI with wizard & preview | CLI | [Repo](https://github.com/CODExGAMERZ/QrCODE-GENRATOR) |
 
 ---
 

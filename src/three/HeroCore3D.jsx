@@ -1,0 +1,283 @@
+import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
+import { createRenderer, disposeScene } from './dispose';
+
+export default function HeroCore3D({ quality = 'high', reducedMotion = false }) {
+  const mountRef = useRef(null);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return undefined;
+
+    let renderer;
+    try {
+      renderer = createRenderer(container, {
+        alpha: true,
+        maxDpr: quality === 'high' ? 2 : 1.4,
+      });
+    } catch {
+      return undefined;
+    }
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      40,
+      (container.clientWidth || 1) / (container.clientHeight || 1),
+      0.1,
+      50
+    );
+    camera.position.set(0, 0, 8.0);
+
+    scene.add(new THREE.AmbientLight('#ffffff', 0.4));
+
+    const keyLight = new THREE.PointLight('#ff0033', 20, 20);
+    keyLight.position.set(3.4, 2.8, 4.2);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight('#991b1b', 10, 16);
+    rimLight.position.set(-3.8, -2.5, 2.2);
+    scene.add(rimLight);
+
+    const topLight = new THREE.DirectionalLight('#fecdd3', 0.9);
+    topLight.position.set(0, 5, 4);
+    scene.add(topLight);
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    // 1. Inner Glowing Neural Nucleus
+    const innerGeo = new THREE.IcosahedronGeometry(0.95, 2);
+    const innerMat = new THREE.MeshStandardMaterial({
+      color: '#1b0205',
+      emissive: '#ff0033',
+      emissiveIntensity: 1.55,
+      roughness: 0.2,
+      metalness: 0.85,
+      flatShading: true,
+    });
+    const innerCore = new THREE.Mesh(innerGeo, innerMat);
+    root.add(innerCore);
+
+    // 2. Sculpted Obsidian Polyhedral Shell + Edge Lattice
+    const shellGeo = new THREE.IcosahedronGeometry(1.42, 1);
+    const shellMat = new THREE.MeshPhysicalMaterial({
+      color: '#090204',
+      metalness: 0.65,
+      roughness: 0.16,
+      transparent: true,
+      opacity: 0.72,
+      flatShading: true,
+    });
+    const shellMesh = new THREE.Mesh(shellGeo, shellMat);
+    root.add(shellMesh);
+
+    const wireGeo = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.48, 1));
+    const wireMat = new THREE.LineBasicMaterial({
+      color: '#ef4444',
+      transparent: true,
+      opacity: 0.65,
+    });
+    const wireCage = new THREE.LineSegments(wireGeo, wireMat);
+    root.add(wireCage);
+
+    // 3. Precision Gyroscopic Rings + Orbiting Ember Nodes
+    const ringSpecs = [
+      { radius: 1.98, tube: 0.016, tilt: [0.68, 0.24, 0.12], color: '#ef4444', speed: 0.52 },
+      { radius: 2.28, tube: 0.013, tilt: [-0.74, 0.48, 0.3], color: '#ff0033', speed: -0.38 },
+      { radius: 2.56, tube: 0.01, tilt: [0.16, -0.86, -0.4], color: '#7f1d1d', speed: 0.26 },
+    ];
+
+    const ringGroups = ringSpecs.map((spec, idx) => {
+      const grp = new THREE.Group();
+      grp.rotation.set(...spec.tilt);
+
+      const torusGeo = new THREE.TorusGeometry(spec.radius, spec.tube, 14, 100);
+      const torusMat = new THREE.MeshStandardMaterial({
+        color: spec.color,
+        emissive: spec.color,
+        emissiveIntensity: 0.9,
+        metalness: 0.85,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 0.85,
+      });
+      grp.add(new THREE.Mesh(torusGeo, torusMat));
+
+      const satGeo = new THREE.OctahedronGeometry(idx === 1 ? 0.09 : 0.07, 0);
+      const satMat = new THREE.MeshStandardMaterial({
+        color: '#ffffff',
+        emissive: idx === 1 ? '#ff4d6d' : '#ff0033',
+        emissiveIntensity: 1.8,
+        roughness: 0.12,
+      });
+      const sat = new THREE.Mesh(satGeo, satMat);
+      sat.position.set(spec.radius, 0, 0);
+      grp.add(sat);
+
+      grp.userData.speed = spec.speed;
+      root.add(grp);
+      return grp;
+    });
+
+    // 4. Subtle Orbiting Spark Halo
+    const haloCount = quality === 'high' ? 110 : 55;
+    const haloPos = new Float32Array(haloCount * 3);
+    for (let i = 0; i < haloCount; i++) {
+      const r = 1.8 + Math.random() * 1.15;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      haloPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      haloPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      haloPos[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const haloGeo = new THREE.BufferGeometry();
+    haloGeo.setAttribute('position', new THREE.BufferAttribute(haloPos, 3));
+    const haloMat = new THREE.PointsMaterial({
+      color: '#ff4d6d',
+      size: 0.036,
+      transparent: true,
+      opacity: 0.65,
+      blending: THREE.AdditiveBlending,
+    });
+    const haloPoints = new THREE.Points(haloGeo, haloMat);
+    root.add(haloPoints);
+
+    // Interactive Drag-to-Orbit + Hover Parallax
+    let isDragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let dragRotX = 0;
+    let dragRotY = 0;
+    let targetHoverX = 0;
+    let targetHoverY = 0;
+    let isVisible = true;
+
+    const onPointerDown = (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    };
+
+    const onPointerMove = (e) => {
+      const rect = container.getBoundingClientRect();
+      if (rect.width && rect.height) {
+        targetHoverX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.7;
+        targetHoverY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.5;
+      }
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      dragRotY += dx * 0.009;
+      dragRotX = Math.max(-1.1, Math.min(1.1, dragRotX + dy * 0.009));
+    };
+
+    const onPointerUp = () => {
+      isDragging = false;
+    };
+
+    const onPointerLeave = () => {
+      isDragging = false;
+      targetHoverX = 0;
+      targetHoverY = 0;
+    };
+
+    container.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerup', onPointerUp);
+    container.addEventListener('pointerleave', onPointerLeave);
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (!container) return;
+      const w = container.clientWidth || 1;
+      const h = container.clientHeight || 1;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    });
+    resizeObserver.observe(container);
+
+    let rafId = null;
+    const clock = new THREE.Clock();
+
+    const animate = () => {
+      const t = clock.getElapsedTime();
+
+      if (!isDragging) {
+        dragRotY += 0.003;
+        dragRotX *= 0.985;
+      }
+
+      root.rotation.y += (dragRotY + targetHoverX - root.rotation.y) * 0.08;
+      root.rotation.x += (dragRotX + targetHoverY - root.rotation.x) * 0.08;
+
+      innerCore.rotation.y = -t * 0.42;
+      innerCore.rotation.x = Math.sin(t * 0.65) * 0.25;
+      innerCore.scale.setScalar(1 + Math.sin(t * 2.1) * 0.04);
+      innerMat.emissiveIntensity = 1.3 + Math.sin(t * 2.3) * 0.35;
+
+      shellMesh.rotation.y = t * 0.18;
+      wireCage.rotation.y = t * 0.18;
+      wireCage.rotation.z = Math.sin(t * 0.32) * 0.14;
+
+      haloPoints.rotation.y = -t * 0.12;
+      haloPoints.rotation.z = t * 0.07;
+
+      ringGroups.forEach((grp) => {
+        grp.rotation.z += grp.userData.speed * 0.012;
+      });
+
+      renderer.render(scene, camera);
+
+      if (!reducedMotion && isVisible && !document.hidden) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && !reducedMotion && !document.hidden && rafId === null) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    intersectionObserver.observe(container);
+
+    const onVisibility = () => {
+      if (!document.hidden && isVisible && !reducedMotion && rafId === null) {
+        clock.getDelta();
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    animate();
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      container.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      container.removeEventListener('pointerleave', onPointerLeave);
+      disposeScene(scene, renderer);
+    };
+  }, [quality, reducedMotion]);
+
+  return (
+    <div
+      ref={mountRef}
+      className="w-full h-full cursor-grab active:cursor-grabbing"
+      style={{ touchAction: 'pan-y' }}
+      title="Drag to rotate 3D Neural Core"
+    />
+  );
+}
