@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Icon } from '@iconify/react';
+import ProjectArchitecturePreview from './ProjectArchitecturePreview';
 
 export default function ProjectStage3D({ projects }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -63,7 +64,7 @@ export default function ProjectStage3D({ projects }) {
     >
       {/* 3D Curved Stage */}
       <div
-        className="relative h-[470px] sm:h-[450px] flex items-center justify-center overflow-hidden"
+        className="relative h-[560px] sm:h-[520px] flex items-center justify-center overflow-hidden"
         style={{ perspective: '1450px' }}
       >
         {projects.map((project, idx) => {
@@ -72,7 +73,7 @@ export default function ProjectStage3D({ projects }) {
           if (absOffset > 2) return null;
 
           const isCenter = offset === 0;
-          const translateX = offset * 330;
+          const translateX = offset * 350;
           const translateZ = -absOffset * 185;
           const rotateY = offset * -24;
           const scale = isCenter ? 1 : Math.max(0.76, 1 - absOffset * 0.12);
@@ -88,37 +89,58 @@ export default function ProjectStage3D({ projects }) {
                 zIndex: 30 - absOffset * 10,
                 transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease',
               }}
-              className={`absolute w-[88vw] max-w-[440px] min-h-[380px] rounded-2xl border p-6 md:p-8 flex flex-col justify-between bg-[#0A0A0D]/95 backdrop-blur-md ${
+              className={`absolute w-[90vw] max-w-[470px] min-h-[450px] rounded-2xl border p-6 md:p-7 flex flex-col justify-between bg-[#0A0A0D]/95 backdrop-blur-md ${
                 isCenter
                   ? 'border-brand-red/60 shadow-[0_25px_70px_-15px_rgba(185,28,28,0.4)]'
                   : 'border-white/10 cursor-pointer hover:border-brand-red/30'
               }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-3.5">
+                <div className="flex items-center justify-between mb-3.5 gap-3">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <div className="w-11 h-11 rounded-lg border border-white/10 flex items-center justify-center bg-brand-maroon/35 text-brand-red flex-shrink-0">
                       {project.icon}
                     </div>
-                    <h3 className="text-lg md:text-xl font-bold tracking-tight text-white">
+                    <h3 className="text-lg md:text-xl font-bold tracking-tight text-white truncate">
                       {project.title}
                     </h3>
                   </div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 bg-white/5 px-2.5 py-1 rounded border border-white/5 flex-shrink-0">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 bg-white/5 px-2.5 py-1 rounded border border-white/5 flex-shrink-0">
                     {project.category}
                   </span>
                 </div>
 
-                <p className="text-sm text-neutral-300 leading-relaxed font-light mb-4">
+                {/* Live Benchmark / Metric Chips */}
+                {project.metrics && project.metrics.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-3.5">
+                    {project.metrics.map((metric) => (
+                      <span
+                        key={metric}
+                        className="text-[10px] font-mono font-semibold text-brand-red bg-brand-maroon/25 border border-brand-red/35 px-2 py-0.5 rounded"
+                      >
+                        {metric}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-light mb-3.5">
                   {project.desc}
                 </p>
 
-                {project.features && (
-                  <ul className="text-xs text-neutral-400 space-y-1.5 mb-5 list-disc pl-5 font-light">
-                    {project.features.slice(0, 2).map((feat, i) => (
-                      <li key={i} className="line-clamp-2">{feat}</li>
-                    ))}
-                  </ul>
+                {/* Embedded Architecture Diagram for Visual/Systems Builds */}
+                {project.diagram ? (
+                  <ProjectArchitecturePreview diagramKey={project.diagram} />
+                ) : (
+                  project.features && (
+                    <ul className="text-xs text-neutral-400 space-y-1.5 mb-4 list-disc pl-5 font-light">
+                      {project.features.slice(0, 3).map((feat, i) => (
+                        <li key={i} className="line-clamp-2">
+                          {feat}
+                        </li>
+                      ))}
+                    </ul>
+                  )
                 )}
               </div>
 
@@ -159,29 +181,50 @@ export default function ProjectStage3D({ projects }) {
         })}
       </div>
 
-      {/* Controls */}
-      <div className="flex items-center justify-center gap-4 mt-4">
-        <button
-          type="button"
-          onClick={handlePrev}
-          aria-label="Previous project"
-          className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.03] hover:border-brand-red hover:bg-brand-maroon/25 flex items-center justify-center text-white transition-all cursor-pointer"
-        >
-          <Icon icon="mdi:chevron-left" className="text-xl" />
-        </button>
+      {/* Quick-Jump Dots + Prev/Next Controls */}
+      <div className="flex flex-col items-center gap-3 mt-3">
+        <div className="flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous project"
+            className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.03] hover:border-brand-red hover:bg-brand-maroon/25 flex items-center justify-center text-white transition-all cursor-pointer"
+          >
+            <Icon icon="mdi:chevron-left" className="text-xl" />
+          </button>
 
-        <div className="text-xs font-mono text-neutral-400 px-3 py-1.5 rounded-full border border-white/10 bg-black/50">
-          <span className="text-white font-bold">{safeIndex + 1}</span> / {projects.length}
+          <div className="text-xs font-mono text-neutral-400 px-3.5 py-1.5 rounded-full border border-white/10 bg-black/50">
+            <span className="text-white font-bold">{safeIndex + 1}</span> / {projects.length}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next project"
+            className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.03] hover:border-brand-red hover:bg-brand-maroon/25 flex items-center justify-center text-white transition-all cursor-pointer"
+          >
+            <Icon icon="mdi:chevron-right" className="text-xl" />
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={handleNext}
-          aria-label="Next project"
-          className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.03] hover:border-brand-red hover:bg-brand-maroon/25 flex items-center justify-center text-white transition-all cursor-pointer"
-        >
-          <Icon icon="mdi:chevron-right" className="text-xl" />
-        </button>
+        {projects.length <= 10 && (
+          <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-2xl">
+            {projects.map((p, i) => (
+              <button
+                key={p.title}
+                type="button"
+                onClick={() => setActiveIndex(i)}
+                className={`px-2.5 py-1 rounded-full text-[10px] font-mono border transition-all cursor-pointer ${
+                  i === safeIndex
+                    ? 'bg-brand-maroon/40 border-brand-red text-white'
+                    : 'bg-white/[0.02] border-white/10 text-neutral-500 hover:text-neutral-300'
+                }`}
+              >
+                {p.title.replace(/\s*\(.*?\)/g, '')}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

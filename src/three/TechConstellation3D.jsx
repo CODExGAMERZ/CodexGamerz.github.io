@@ -12,11 +12,13 @@ export default function TechConstellation3D({
   const canvasHostRef = useRef(null);
   const labelRefs = useRef([]);
   const [hoveredNode, setHoveredNode] = useState(null);
+  const [activeCatFilter, setActiveCatFilter] = useState('All');
   const hoveredNodeRef = useRef(null);
 
   const nodesData = useMemo(() => {
     const items = [];
     categories.forEach((cat, catIdx) => {
+      if (activeCatFilter !== 'All' && cat.title !== activeCatFilter) return;
       cat.pills.forEach((pill, pillIdx) => {
         items.push({
           id: `${catIdx}-${pill}`,
@@ -29,24 +31,23 @@ export default function TechConstellation3D({
       });
     });
 
-    // Fibonacci sphere distribution for balanced 3D spacing
     const total = items.length;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     return items.map((item, i) => {
       const y = 1 - (i / Math.max(total - 1, 1)) * 2;
       const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
       const theta = goldenAngle * i;
-      const radius = 2.65 + (item.catIdx % 2) * 0.25;
+      const radius = 2.6 + (item.catIdx % 2) * 0.22;
       return {
         ...item,
         position: new THREE.Vector3(
           Math.cos(theta) * radiusAtY * radius,
-          y * radius * 0.88,
+          y * radius * 0.85,
           Math.sin(theta) * radiusAtY * radius
         ),
       };
     });
-  }, [categories]);
+  }, [categories, activeCatFilter]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -79,7 +80,6 @@ export default function TechConstellation3D({
     const sphereGroup = new THREE.Group();
     scene.add(sphereGroup);
 
-    // Wireframe core guide sphere
     const guideGeo = new THREE.IcosahedronGeometry(2.05, 1);
     const guideWire = new THREE.LineSegments(
       new THREE.EdgesGeometry(guideGeo),
@@ -88,7 +88,6 @@ export default function TechConstellation3D({
     sphereGroup.add(guideWire);
     guideGeo.dispose();
 
-    // Inner glowing nucleus
     const nucleus = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.45, 0),
       new THREE.MeshStandardMaterial({
@@ -100,19 +99,15 @@ export default function TechConstellation3D({
     );
     sphereGroup.add(nucleus);
 
-    // Constellation node spheres & edges
     const nodeGeo = new THREE.SphereGeometry(0.065, 12, 12);
     const edgePoints = [];
 
     nodesData.forEach((node, idx) => {
-      const mat = new THREE.MeshBasicMaterial({
-        color: node.color,
-      });
+      const mat = new THREE.MeshBasicMaterial({ color: node.color });
       const mesh = new THREE.Mesh(nodeGeo, mat);
       mesh.position.copy(node.position);
       sphereGroup.add(mesh);
 
-      // Connect nearby nodes in same category or close Euclidean distance
       for (let j = idx + 1; j < nodesData.length; j++) {
         const other = nodesData[j];
         const d = node.position.distanceTo(other.position);
@@ -140,7 +135,6 @@ export default function TechConstellation3D({
     const edges = new THREE.LineSegments(edgesGeo, edgesMat);
     sphereGroup.add(edges);
 
-    // Drag to spin
     let isDragging = false;
     let lastX = 0;
     let lastY = 0;
@@ -203,7 +197,6 @@ export default function TechConstellation3D({
       nucleus.rotation.x += 0.006;
       sphereGroup.updateMatrixWorld();
 
-      // Project 3D coordinates directly onto DOM labels (zero React re-renders!)
       nodesData.forEach((node, idx) => {
         const el = labelRefs.current[idx];
         if (!el) return;
@@ -212,7 +205,6 @@ export default function TechConstellation3D({
         const screenX = (projVec.x * 0.5 + 0.5) * w;
         const screenY = (-projVec.y * 0.5 + 0.5) * h;
 
-        // Depth factor from NDC z (-1 near, +1 far)
         const depthNorm = THREE.MathUtils.clamp(1 - (projVec.z - 0.72) / 0.25, 0, 1);
         const scale = 0.74 + depthNorm * 0.38;
         const opacity = 0.25 + depthNorm * 0.75;
@@ -266,13 +258,13 @@ export default function TechConstellation3D({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[380px] sm:h-[430px] rounded-2xl border border-white/10 bg-[#070709]/85 overflow-hidden mb-14 cursor-grab active:cursor-grabbing"
+      className="relative w-full h-[400px] sm:h-[450px] rounded-2xl border border-white/10 bg-[#070709]/85 overflow-hidden cursor-grab active:cursor-grabbing"
       style={{ touchAction: 'pan-y' }}
     >
       <div ref={canvasHostRef} className="absolute inset-0 pointer-events-none" />
 
       {/* Projected 3D Interactive Nodes */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pt-10">
         {nodesData.map((node, idx) => {
           const isHovered = hoveredNode?.id === node.id;
           return (
@@ -311,14 +303,33 @@ export default function TechConstellation3D({
         })}
       </div>
 
-      {/* HUD Info */}
-      <div className="absolute top-3.5 left-4 z-50 pointer-events-none flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
-        <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-300">
-          {hoveredNode
-            ? `${hoveredNode.category} · Click to filter "${hoveredNode.label}" projects`
-            : '3D Skill Constellation · Drag to spin · Click any node to filter projects'}
-        </span>
+      {/* Top HUD Bar + Category Filter */}
+      <div className="absolute top-3.5 left-4 right-4 z-50 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
+          <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-300">
+            {hoveredNode
+              ? `${hoveredNode.category} · Click to filter "${hoveredNode.label}"`
+              : '3D Skill Constellation · Drag to spin · Click to filter'}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 pointer-events-auto">
+          {['All', ...categories.map((c) => c.title)].map((catTitle) => (
+            <button
+              key={catTitle}
+              type="button"
+              onClick={() => setActiveCatFilter(catTitle)}
+              className={`px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-wider border transition-colors cursor-pointer ${
+                activeCatFilter === catTitle
+                  ? 'bg-brand-red border-brand-red text-white'
+                  : 'bg-black/65 border-white/15 text-neutral-400 hover:text-white'
+              }`}
+            >
+              {catTitle}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

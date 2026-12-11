@@ -26,17 +26,18 @@ An interactive, obsidian-and-crimson **3D developer portfolio** built with **Rea
 
 ```
 CodexGamerz.github.io/
-├── docs/                              ← Production-built assets (HTML, CSS, JS) served on GitHub Pages
-├── public/                            ← Static public assets (favicon, SVG maps)
+├── docs/                              ← Production-built assets (HTML, CSS, JS, PDF) served on GitHub Pages
+├── public/                            ← Static public assets (avatar.png, Aryan_Resume.pdf, SVG maps)
 ├── src/
 │   ├── components/
 │   │   ├── Cards.jsx                  ← Multi-layer 3D tilt cards (ProjectCard, InterestCard)
 │   │   ├── Icons.jsx                  ← Custom SVG icon components
 │   │   ├── InteractiveTerminal.jsx    ← 3D-tilted tabbed developer terminal
+│   │   ├── ProjectArchitecturePreview.jsx ← Embedded pipeline architecture diagrams for flagship builds
 │   │   └── ProjectStage3D.jsx         ← 3D curved perspective project carousel
 │   ├── data/
 │   │   ├── githubFallback.js          ← Offline snapshot & fallback activity/contribution data
-│   │   ├── projects.jsx               ← 23 project entries & category definitions
+│   │   ├── projects.jsx               ← 23 project entries, benchmark metrics & category definitions
 │   │   └── skills.jsx                 ← Tech stack categories, logos, marquee items, interests
 │   ├── hooks/
 │   │   ├── use3DTilt.js               ← rAF-damped 3D perspective tilt & dynamic glare hook
@@ -63,14 +64,14 @@ CodexGamerz.github.io/
 
 ## 🚀 Sections
 
-1. **Hero** — Headline, typing role subtitle, availability badge, live GitHub repos/followers/following counters, frameless drag-to-orbit **3D Neural Core**, and expanded **Creator ID Card**
+1. **Hero** — Headline (`AI Engineer & Systems Developer`), one-click **Download Resume (PDF)** & GitHub CTAs, live GitHub counters, frameless drag-to-orbit **3D Neural Core**, and expanded **Creator ID Card**
 2. **About** — Interactive tabbed **3D Terminal** (`developer.js`, `runtime.json`, `telemetry.sh`) + dynamically computed build/AI/demo counters
-3. **Projects & Builds** — Interactive **3D Spatial Stage** carousel across 23 featured builds with search and category filters
-4. **Tech Stack** — Clickable **3D Skill Constellation** sphere, categorized pill cards, and quick-filter tech icons
+3. **Projects & Builds** — Interactive **3D Spatial Stage** carousel defaulting to **Flagship (Top 6)** builds with live benchmark metrics and embedded pipeline architecture diagrams (expandable to all 23 builds via search/category filters)
+4. **Tech Stack** — Toggleable **3D Skill Constellation** sphere (with category filter HUD) or **Categorized** view, plus quick-filter tech icons
 5. **Contribution Graph** — Toggleable **3D Voxel Cityscape** and **2D Calendar Grid** with live hover inspection HUD and year selector
 6. **Activity Timeline** — Live vertical timeline of recent public GitHub commits, stars, forks, and repo creations
 7. **Research Interests** — Multi-layer 3D tilt cards highlighting core AI/ML and systems focus areas
-8. **Contact** — 3D wireframe signal beacon backdrop, GitHub/Instagram cards, one-click handle copy (`CODExGAMERZ`), and signature quote
+8. **Contact** — 3D wireframe signal beacon backdrop, Email (`aryansinha1920@gmail.com`), LinkedIn, GitHub, one-click email copy, Resume download, and signature quote
 
 ---
 
@@ -127,6 +128,8 @@ npm run build    # Build production bundle into docs/
 
 ## 🔗 Connect
 
+- **Email:** [aryansinha1920@gmail.com](mailto:aryansinha1920@gmail.com)
+- **LinkedIn:** [linkedin.com/in/aryan-00b150242](https://www.linkedin.com/in/aryan-00b150242)
 - **GitHub:** [github.com/CODExGAMERZ](https://github.com/CODExGAMERZ)
 - **Instagram:** [instagram.com/aryannotsinha](https://www.instagram.com/aryannotsinha)
 

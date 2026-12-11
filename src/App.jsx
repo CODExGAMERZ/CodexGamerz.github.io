@@ -16,6 +16,12 @@ const ContributionCity3D = lazy(() => import('./three/ContributionCity3D'));
 const TechConstellation3D = lazy(() => import('./three/TechConstellation3D'));
 const ContactBeacon3D = lazy(() => import('./three/ContactBeacon3D'));
 
+const CONTACT_EMAIL = 'aryansinha1920@gmail.com';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/aryan-00b150242';
+const GITHUB_URL = 'https://github.com/CODExGAMERZ';
+const INSTAGRAM_URL = 'https://www.instagram.com/aryannotsinha';
+const RESUME_PATH = '/Aryan_Resume.pdf';
+
 function FallbackParticles2D() {
   const canvasRef = useRef(null);
 
@@ -86,7 +92,7 @@ function TypingText({ words }) {
   useEffect(() => {
     let timer;
     const currentWord = words[currentWordIndex];
-    const typingSpeed = isDeleting ? 35 : 100;
+    const typingSpeed = isDeleting ? 35 : 90;
 
     if (!isDeleting && displayText === currentWord) {
       timer = setTimeout(() => setIsDeleting(true), 2500);
@@ -142,17 +148,17 @@ function ExpandedCreatorCard({ tiltEnabled }) {
   return (
     <div
       ref={cardRef}
-      className="relative z-20 mt-3 w-full max-w-[500px] rounded-2xl border border-white/10 bg-[#0A0A0D]/80 backdrop-blur-md px-6 py-4 shadow-2xl tilt-card card-glow"
+      className="relative z-20 mt-3 w-full max-w-[520px] rounded-2xl border border-white/10 bg-[#0A0A0D]/80 backdrop-blur-md px-5 sm:px-6 py-4 shadow-2xl tilt-card card-glow"
     >
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 tilt-layer-1">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full border-2 border-brand-red/60 overflow-hidden relative flex-shrink-0 bg-brand-maroon/40 pulse-ring tilt-layer-2">
+          <div className="w-14 h-14 rounded-full border-2 border-brand-red/60 overflow-hidden relative flex-shrink-0 bg-white pulse-ring tilt-layer-2">
             <img
-              src="https://github.com/CODExGAMERZ.png"
-              alt="CODExGAMERZ"
+              src="/avatar.png"
+              alt="Aryan (CODExGAMERZ)"
               className="w-full h-full object-cover"
               onError={(e) => {
-                e.target.style.display = 'none';
+                e.target.src = 'https://github.com/CODExGAMERZ.png';
               }}
             />
           </div>
@@ -170,32 +176,41 @@ function ExpandedCreatorCard({ tiltEnabled }) {
               </span>
               <span className="text-neutral-600">·</span>
               <span className="inline-flex items-center gap-1">
-                <Icon icon="mdi:calendar-outline" className="text-brand-red text-sm" />
-                Joined 2023
+                <Icon icon="mdi:school-outline" className="text-brand-red text-sm" />
+                B.Tech CSE &apos;29
               </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-shrink-0 tilt-layer-2">
+        <div className="flex items-center gap-2 flex-shrink-0 tilt-layer-2">
           <a
-            href="https://github.com/CODExGAMERZ"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="px-3.5 py-2 rounded-lg border border-white/10 bg-white/[0.03] hover:border-brand-red hover:bg-brand-maroon/30 transition-all flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white"
-          >
-            <Icon icon="mdi:github" className="text-base" />
-            <span>GitHub</span>
-          </a>
-          <a
-            href="https://www.instagram.com/aryannotsinha"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
+            title="GitHub"
             className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center hover:border-brand-red hover:bg-brand-maroon/30 transition-all text-neutral-300 hover:text-white"
           >
-            <Icon icon="mdi:instagram" className="text-lg" />
+            <Icon icon="mdi:github" className="text-lg" />
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center hover:border-brand-red hover:bg-brand-maroon/30 transition-all text-neutral-300 hover:text-white"
+          >
+            <Icon icon="mdi:linkedin" className="text-lg" />
+          </a>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            aria-label="Email Aryan"
+            title={CONTACT_EMAIL}
+            className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center hover:border-brand-red hover:bg-brand-maroon/30 transition-all text-neutral-300 hover:text-white"
+          >
+            <Icon icon="mdi:email-outline" className="text-lg" />
           </a>
         </div>
       </div>
@@ -211,17 +226,20 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('about');
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Projects search & filter
+  // Projects search & filter (defaults to Flagship Top 6)
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState('flagship');
+
+  // Tech stack view toggle (single source of truth without duplicate tag clouds)
+  const [techView, setTechView] = useState('3d');
 
   // Contribution view (3D Voxel City vs 2D Grid) & hovered day HUD
   const [contribView, setContribView] = useState('3d');
   const [hoveredDay, setHoveredDay] = useState(null);
 
-  // Toast / clipboard state
+  // Toast / clipboard state (conditionally rendered only when triggered)
   const [toastVisible, setToastVisible] = useState(false);
-  const [toastMsg, setToastMsg] = useState('Copied!');
+  const [toastMsg, setToastMsg] = useState('');
   const [copyFeedback, setCopyFeedback] = useState('Click to copy');
 
   const {
@@ -254,7 +272,7 @@ export default function App() {
   }, [searchQuery, selectedCategory]);
 
   // Re-run reveal observer whenever dynamic view toggles mount new `.reveal` elements
-  useIntersectionObserver([selectedCategory, is3DEnabled]);
+  useIntersectionObserver([selectedCategory, is3DEnabled, techView]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -279,12 +297,12 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleCopyUsername = () => {
+  const handleCopyEmail = () => {
     navigator.clipboard
-      .writeText('CODExGAMERZ')
+      .writeText(CONTACT_EMAIL)
       .then(() => {
         setCopyFeedback('Copied!');
-        setToastMsg('Handle copied to clipboard!');
+        setToastMsg('Email copied to clipboard!');
         setToastVisible(true);
         setTimeout(() => {
           setCopyFeedback('Click to copy');
@@ -330,7 +348,10 @@ export default function App() {
     };
   }, []);
 
-  const typingWords = useMemo(() => ['AI Engineer', 'ML Developer', 'Software Builder'], []);
+  const typingWords = useMemo(
+    () => ['AI Engineer & Systems Developer', 'LLM & Agentic AI Builder', 'Local-First ML Engineer'],
+    []
+  );
 
   const hoveredDayText = useMemo(() => {
     if (!hoveredDay) return null;
@@ -346,9 +367,11 @@ export default function App() {
     return `${countLabel} contribution${plural} on ${formattedDate}`;
   }, [hoveredDay]);
 
+  const showTechSphere = is3DEnabled && techView === '3d';
+
   return (
     <div className="font-inter relative min-h-screen text-white">
-      {/* Global 3D Neural Starfield or Lightweight 2D Fallback */}
+      {/* Global 3D Horizon Wave Backdrop or Lightweight 2D Fallback */}
       {is3DEnabled ? (
         <Suspense fallback={<FallbackParticles2D />}>
           <NeuralBackground3D quality={quality} reducedMotion={reducedMotion} />
@@ -365,8 +388,8 @@ export default function App() {
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 h-14 flex items-center justify-between">
           <a href="#" className="flex items-center gap-3 group" onClick={() => setMobileMenuOpen(false)}>
-            <div className="w-9 h-9 rounded-lg border border-white/10 group-hover:border-brand-red flex items-center justify-center transition-all duration-300 bg-brand-maroon/30">
-              <span className="text-brand-red text-sm font-mono font-bold">&lt;/&gt;</span>
+            <div className="w-9 h-9 rounded-full border border-white/20 group-hover:border-brand-red overflow-hidden flex items-center justify-center transition-all duration-300 bg-white">
+              <img src="/avatar.png" alt="Aryan Icon" className="w-full h-full object-cover" />
             </div>
             <span className="text-base font-bold tracking-tight uppercase text-white">Aryan.</span>
           </a>
@@ -409,7 +432,16 @@ export default function App() {
             )}
 
             <a
-              href="https://github.com/CODExGAMERZ"
+              href={RESUME_PATH}
+              download="Aryan_Resume.pdf"
+              className="hidden sm:flex px-4 py-2 rounded border border-white/15 bg-white/[0.03] hover:border-brand-red/50 text-xs font-mono uppercase tracking-wider text-neutral-200 hover:text-white transition-all items-center gap-1.5"
+            >
+              <Icon icon="mdi:file-download-outline" className="text-sm text-brand-red" />
+              <span>Resume</span>
+            </a>
+
+            <a
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 sm:px-5 py-2 bg-white text-black text-xs font-bold tracking-tight uppercase rounded hover:scale-105 transition-transform duration-150 flex items-center gap-2"
@@ -446,7 +478,7 @@ export default function App() {
         {/* Mobile Menu */}
         <div
           className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
-            mobileMenuOpen ? 'max-h-80 opacity-100 border-t border-white/5' : 'max-h-0 opacity-0'
+            mobileMenuOpen ? 'max-h-96 opacity-100 border-t border-white/5' : 'max-h-0 opacity-0'
           }`}
         >
           <div className="px-6 py-6 flex flex-col gap-5 bg-brand-dark/95">
@@ -460,12 +492,21 @@ export default function App() {
                 {sec === 'tech' ? 'Tech Stack' : sec}
               </a>
             ))}
+            <a
+              href={RESUME_PATH}
+              download="Aryan_Resume.pdf"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-sm font-mono tracking-widest uppercase text-brand-red flex items-center gap-2"
+            >
+              <Icon icon="mdi:file-download-outline" className="text-base" />
+              Download Resume (PDF)
+            </a>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center pt-24 pb-24 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-25 pointer-events-none" />
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-brand-red/5 rounded-full blur-[150px] animate-pulse-slow pointer-events-none" />
         <div
@@ -473,9 +514,9 @@ export default function App() {
           style={{ animationDelay: '2s' }}
         />
 
-        <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 w-full py-10">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 w-full py-8 sm:py-10">
           <div className="flex flex-col lg:flex-row items-center gap-12 xl:gap-20">
-            {/* Left Column: Text & Live Stats */}
+            {/* Left Column: Text, Recruiter CTAs & Live Stats */}
             <div className="flex-1 text-center lg:text-left">
               <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] mb-8 reveal">
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
@@ -484,11 +525,12 @@ export default function App() {
                 </span>
               </div>
 
-              <h1 className="text-6xl md:text-8xl xl:text-9xl font-black tracking-tighter leading-[0.9] mb-6 reveal">
-                Hey, I&apos;m <span className="gradient-text">Aryan</span>
+              <h1 className="text-5xl sm:text-6xl md:text-8xl xl:text-9xl font-black tracking-tight sm:tracking-tighter leading-[0.95] mb-6 reveal">
+                Hey, I&apos;m{' '}
+                <span className="gradient-text inline-block ml-1.5 sm:ml-2">Aryan</span>
               </h1>
 
-              <div className="h-10 mb-8 reveal">
+              <div className="min-h-[2.5rem] mb-7 reveal">
                 <span className="text-lg md:text-2xl font-semibold text-neutral-300 font-mono">
                   <TypingText words={typingWords} />
                 </span>
@@ -500,26 +542,35 @@ export default function App() {
                 real-world usage — not just prototypes. From custom-trained LLMs to compiler-integrated IDEs.
               </p>
 
-              <div className="flex flex-wrap items-center gap-5 justify-center lg:justify-start reveal">
+              {/* CTA Buttons including One-Click Resume Download */}
+              <div className="flex flex-wrap items-center gap-4 justify-center lg:justify-start reveal">
                 <a
                   href="#projects"
-                  className="px-8 py-3.5 bg-brand-maroon text-white text-xs font-bold tracking-wider uppercase rounded hover:scale-105 transition-all duration-150 flex items-center gap-2.5 border border-brand-red/30 hover:border-brand-red/60 hover:shadow-[0_0_30px_rgba(185,28,28,0.4)] cursor-pointer"
+                  className="px-7 py-3.5 bg-brand-maroon text-white text-xs font-bold tracking-wider uppercase rounded hover:scale-105 transition-all duration-150 flex items-center gap-2.5 border border-brand-red/30 hover:border-brand-red/60 hover:shadow-[0_0_30px_rgba(185,28,28,0.4)] cursor-pointer"
                 >
                   View Projects
                   <Icon icon="mdi:arrow-right" className="text-sm" />
                 </a>
                 <a
-                  href="https://github.com/CODExGAMERZ"
+                  href={RESUME_PATH}
+                  download="Aryan_Resume.pdf"
+                  className="px-7 py-3.5 bg-white text-black text-xs font-bold tracking-wider uppercase rounded hover:scale-105 transition-all duration-150 flex items-center gap-2 cursor-pointer"
+                >
+                  <Icon icon="mdi:file-download-outline" className="text-base text-brand-red" />
+                  Download Resume
+                </a>
+                <a
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-3.5 bg-transparent text-white text-xs font-bold tracking-wider uppercase rounded border border-white/10 hover:border-white/30 hover:scale-105 transition-all duration-150 flex items-center gap-2.5 cursor-pointer"
+                  className="px-7 py-3.5 bg-transparent text-white text-xs font-bold tracking-wider uppercase rounded border border-white/15 hover:border-white/35 hover:scale-105 transition-all duration-150 flex items-center gap-2.5 cursor-pointer"
                 >
                   <Icon icon="mdi:github" className="text-sm" />
                   GitHub Profile
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-6 sm:gap-12 mt-12 justify-center lg:justify-start reveal">
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-5 sm:gap-12 mt-12 pb-2 justify-center lg:justify-start reveal">
                 <div>
                   <div className="text-3xl md:text-5xl font-black tracking-tighter text-white">
                     <CountUp to={gitStats.repos} />
@@ -555,7 +606,7 @@ export default function App() {
                 <div className="absolute inset-10 bg-brand-red/15 rounded-full blur-[90px] animate-pulse-slow pointer-events-none" />
 
                 {is3DEnabled ? (
-                  <div className="relative w-full h-[380px] sm:h-[420px]">
+                  <div className="relative w-full h-[360px] sm:h-[420px]">
                     <Suspense fallback={<div className="w-full h-full" />}>
                       <HeroCore3D quality={quality} reducedMotion={reducedMotion} />
                     </Suspense>
@@ -581,8 +632,8 @@ export default function App() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal pointer-events-none">
+        {/* Scroll indicator (hidden on mobile to prevent stat overlap) */}
+        <div className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 reveal pointer-events-none">
           <span className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">Scroll</span>
           <div className="w-5 h-8 rounded-full border border-white/15 flex items-start justify-center p-1">
             <div className="w-1 h-2 bg-brand-red rounded-full animate-bounce" />
@@ -681,14 +732,14 @@ export default function App() {
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight uppercase text-white leading-tight">
               Projects &amp; <span className="gradient-text">Builds</span>
             </h2>
-            <p className="text-base text-neutral-400 max-w-lg mx-auto mt-3 font-light">
-              From custom-trained LLMs to glassmorphic dashboards — each project solves a real problem.
+            <p className="text-base text-neutral-400 max-w-xl mx-auto mt-3 font-light">
+              Flagship AI systems, custom-trained Transformers, and offline developer tools with benchmarks and pipeline diagrams.
             </p>
           </div>
 
           {/* Search and Category Filters */}
-          <div className="reveal flex flex-col md:flex-row items-center justify-between gap-5 mb-12 max-w-[1360px] mx-auto">
-            <div className="relative w-full md:w-80 flex items-center bg-white/[0.02] border border-white/10 rounded-lg px-4 py-3 text-sm text-neutral-300 focus-within:border-brand-red/60 focus-within:text-white transition-all duration-300">
+          <div className="reveal flex flex-col lg:flex-row items-center justify-between gap-5 mb-12 max-w-[1360px] mx-auto">
+            <div className="relative w-full lg:w-80 flex items-center bg-white/[0.02] border border-white/10 rounded-lg px-4 py-3 text-sm text-neutral-300 focus-within:border-brand-red/60 focus-within:text-white transition-all duration-300">
               <Icon icon="mdi:magnify" className="text-xl mr-3 text-neutral-500" />
               <input
                 id="search-projects"
@@ -697,7 +748,13 @@ export default function App() {
                 placeholder="Search by name, tags, description..."
                 aria-label="Search projects"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setSearchQuery(next);
+                  if (next.trim() && selectedCategory === 'flagship') {
+                    setSelectedCategory('all');
+                  }
+                }}
                 className="bg-transparent border-none outline-none w-full text-white placeholder-neutral-500 text-sm pr-6"
               />
               {searchQuery && (
@@ -741,9 +798,9 @@ export default function App() {
             </div>
           )}
 
-          <div className="reveal text-center mt-16">
+          <div className="reveal text-center mt-14">
             <a
-              href="https://github.com/CODExGAMERZ?tab=repositories"
+              href={`${GITHUB_URL}?tab=repositories`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-8 py-3.5 border border-white/10 rounded text-xs font-bold tracking-wider uppercase hover:border-brand-red/40 hover:bg-brand-maroon/20 transition-all duration-300 text-white cursor-pointer"
@@ -755,24 +812,51 @@ export default function App() {
         </div>
       </section>
 
-      {/* Tech Stack Section */}
+      {/* Tech Stack Section (Single-Source View: 3D Constellation OR Categorized Grid) */}
       <section id="tech" className="relative py-24 md:py-32 z-10">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-          <div className="reveal text-center mb-14">
-            <div className="text-[10px] font-mono tracking-widest text-brand-red uppercase mb-3">// Tech Stack</div>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight uppercase text-white leading-tight">
-              Tools &amp; <span className="gradient-text">Technologies</span>
-            </h2>
-            <p className="text-base text-neutral-400 max-w-md mx-auto mt-3 font-light">
-              The technologies I use to bring ideas to life.
-            </p>
+          <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 max-w-[1360px] mx-auto">
+            <div className="text-center md:text-left">
+              <div className="text-[10px] font-mono tracking-widest text-brand-red uppercase mb-3">// Tech Stack</div>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight uppercase text-white leading-tight">
+                Tools &amp; <span className="gradient-text">Technologies</span>
+              </h2>
+              <p className="text-base text-neutral-400 max-w-md mt-3 font-light">
+                Click any skill to filter matching builds in Projects.
+              </p>
+            </div>
+
+            {is3DEnabled && (
+              <div className="flex items-center self-center md:self-auto gap-1 p-1 rounded-lg border border-white/10 bg-[#0A0A0D]">
+                <button
+                  type="button"
+                  onClick={() => setTechView('3d')}
+                  className={`px-3 py-1.5 rounded text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
+                    techView === '3d' ? 'bg-brand-red text-white' : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  <Icon icon="mdi:orbit" className="text-sm" />
+                  3D Sphere
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTechView('list')}
+                  className={`px-3 py-1.5 rounded text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
+                    techView === 'list' ? 'bg-brand-red text-white' : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  <Icon icon="mdi:view-grid-outline" className="text-sm" />
+                  Categorized
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Interactive 3D Skill Constellation */}
-          {is3DEnabled && (
-            <div className="reveal max-w-[1360px] mx-auto">
-              <Suspense fallback={null}>
+          {/* Render either the 3D Constellation OR the Categorized Matrix (never duplicate all 38 pills) */}
+          <div className="max-w-[1360px] mx-auto">
+            {showTechSphere ? (
+              <Suspense fallback={<div className="h-[420px] rounded-2xl bg-black/40 animate-pulse" />}>
                 <TechConstellation3D
                   categories={TECH_CATEGORIES}
                   onSelectTech={handleSelectTechNode}
@@ -780,40 +864,41 @@ export default function App() {
                   reducedMotion={reducedMotion}
                 />
               </Suspense>
-            </div>
-          )}
-
-          {/* Category Pill Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1360px] mx-auto mb-16">
-            {TECH_CATEGORIES.map((cat) => (
-              <div
-                key={cat.title}
-                className="reveal p-6 md:p-8 rounded-xl border border-white/10 bg-[#0A0A0D]/80 hover:border-brand-red/35 transition-all duration-300 min-h-[220px]"
-              >
-                <div className="flex items-center gap-4 mb-5">
-                  <div className="w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center bg-brand-maroon/25 text-brand-red flex-shrink-0">
-                    <Icon icon={cat.icon} className="text-lg" />
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {TECH_CATEGORIES.map((cat) => (
+                  <div
+                    key={cat.title}
+                    className="p-6 md:p-8 rounded-xl border border-white/10 bg-[#0A0A0D]/80 hover:border-brand-red/35 transition-all duration-300 min-h-[220px]"
+                  >
+                    <div className="flex items-center gap-4 mb-5">
+                      <div className="w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center bg-brand-maroon/25 text-brand-red flex-shrink-0">
+                        <Icon icon={cat.icon} className="text-lg" />
+                      </div>
+                      <h3 className="text-base font-bold text-white uppercase font-mono tracking-wider">
+                        {cat.title}
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap gap-2.5">
+                      {cat.pills.map((pill) => (
+                        <button
+                          key={pill}
+                          type="button"
+                          onClick={() => handleSelectTechNode(pill)}
+                          className="px-3 py-1.5 bg-white/[0.02] border border-white/10 text-xs md:text-sm text-neutral-300 font-medium rounded-md hover:border-brand-red hover:text-white transition-all duration-150 cursor-pointer"
+                        >
+                          {pill}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <h3 className="text-base font-bold text-white uppercase font-mono tracking-wider">{cat.title}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {cat.pills.map((pill) => (
-                    <button
-                      key={pill}
-                      type="button"
-                      onClick={() => handleSelectTechNode(pill)}
-                      className="px-3 py-1.5 bg-white/[0.02] border border-white/10 text-xs md:text-sm text-neutral-300 font-medium rounded-md hover:border-brand-red hover:text-white transition-all duration-150 cursor-pointer"
-                    >
-                      {pill}
-                    </button>
-                  ))}
-                </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
 
-          {/* Quick Tech Logo Icons */}
-          <div className="reveal mt-14 grid grid-cols-4 md:grid-cols-8 gap-5 max-w-4xl mx-auto">
+          {/* Quick Tech Logo Filter Strip */}
+          <div className="reveal mt-12 grid grid-cols-4 md:grid-cols-8 gap-4 max-w-4xl mx-auto">
             {TECH_LOGOS.map((logo) => (
               <button
                 key={logo.label}
@@ -824,7 +909,7 @@ export default function App() {
               >
                 <Icon
                   icon={logo.icon}
-                  className={`text-4xl text-neutral-500 ${logo.hover} transition-colors duration-300`}
+                  className={`text-3xl sm:text-4xl text-neutral-500 ${logo.hover} transition-colors duration-300`}
                 />
               </button>
             ))}
@@ -851,7 +936,6 @@ export default function App() {
           </div>
 
           <div className="reveal rounded-xl border border-white/10 bg-[#0A0A0D]/90 p-6 md:p-8 max-w-4xl mx-auto shadow-2xl relative">
-            {/* Header Metrics, Year Selector & 3D/2D View Toggle */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
               <div>
                 <div className="text-sm font-semibold text-white flex items-center gap-2">
@@ -905,7 +989,7 @@ export default function App() {
                 ))}
 
                 <a
-                  href="https://github.com/CODExGAMERZ"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ml-1 p-1.5 rounded-md bg-white/5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
@@ -916,7 +1000,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* 3D Voxel Skyline or 2D Calendar Grid */}
             {is3DEnabled && contribView === '3d' ? (
               <Suspense fallback={<div className="h-[340px] rounded-lg bg-black/40 animate-pulse" />}>
                 <ContributionCity3D
@@ -1007,7 +1090,6 @@ export default function App() {
               </div>
             )}
 
-            {/* Status, Hovered Day HUD & Legend */}
             <div className="flex flex-wrap items-center justify-between gap-4 mt-5 pt-3 border-t border-white/5 text-[11px] font-mono text-neutral-400">
               <div className="flex items-center gap-3">
                 {contribLoading ? (
@@ -1115,7 +1197,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Contact Section */}
+      {/* Contact Section (Recruiter-Ready: Email, LinkedIn, GitHub + Resume) */}
       <section id="contact" className="relative py-24 md:py-32 z-10 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <div className="absolute inset-0 dot-pattern opacity-10 pointer-events-none" />
@@ -1135,39 +1217,73 @@ export default function App() {
               Let&apos;s <span className="gradient-text">Connect</span>
             </h2>
             <p className="text-base md:text-lg text-neutral-300 font-light leading-relaxed mb-12">
-              Interested in collaborating or have a question? Reach out through any of these channels.
+              Seeking AI Engineer / ML Engineer roles and systems collaborations. Reach out directly below.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-xl mx-auto mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-3xl mx-auto mb-10">
               <a
-                href="https://github.com/CODExGAMERZ"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-6 md:p-8 rounded-xl border border-white/10 bg-[#0A0A0D]/80 backdrop-blur-sm hover:border-brand-red/40 hover:bg-brand-maroon/15 hover:-translate-y-1 transition-all duration-300 group flex flex-col items-center justify-center min-h-[140px]"
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="p-6 rounded-xl border border-white/10 bg-[#0A0A0D]/80 backdrop-blur-sm hover:border-brand-red/50 hover:bg-brand-maroon/15 hover:-translate-y-1 transition-all duration-300 group flex flex-col items-center justify-center min-h-[145px]"
               >
-                <Icon icon="mdi:github" className="text-4xl text-neutral-400 group-hover:text-white transition-colors mb-3.5" />
-                <div className="text-sm font-bold tracking-wider text-white uppercase font-mono">GitHub</div>
+                <Icon icon="mdi:email-outline" className="text-4xl text-brand-red group-hover:text-white transition-colors mb-3" />
+                <div className="text-sm font-bold tracking-wider text-white uppercase font-mono">Email</div>
+                <div className="text-[11px] font-mono text-neutral-400 mt-1 truncate max-w-full">{CONTACT_EMAIL}</div>
               </a>
+
               <a
-                href="https://www.instagram.com/aryannotsinha"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-6 md:p-8 rounded-xl border border-white/10 bg-[#0A0A0D]/80 backdrop-blur-sm hover:border-brand-red/40 hover:bg-brand-maroon/15 hover:-translate-y-1 transition-all duration-300 group flex flex-col items-center justify-center min-h-[140px]"
+                className="p-6 rounded-xl border border-white/10 bg-[#0A0A0D]/80 backdrop-blur-sm hover:border-brand-red/50 hover:bg-brand-maroon/15 hover:-translate-y-1 transition-all duration-300 group flex flex-col items-center justify-center min-h-[145px]"
               >
-                <Icon icon="mdi:instagram" className="text-4xl text-neutral-400 group-hover:text-pink-500 transition-colors mb-3.5" />
-                <div className="text-sm font-bold tracking-wider text-white uppercase font-mono">Instagram</div>
+                <Icon icon="mdi:linkedin" className="text-4xl text-neutral-300 group-hover:text-sky-400 transition-colors mb-3" />
+                <div className="text-sm font-bold tracking-wider text-white uppercase font-mono">LinkedIn</div>
+                <div className="text-[11px] font-mono text-neutral-400 mt-1">aryan-00b150242</div>
+              </a>
+
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-6 rounded-xl border border-white/10 bg-[#0A0A0D]/80 backdrop-blur-sm hover:border-brand-red/50 hover:bg-brand-maroon/15 hover:-translate-y-1 transition-all duration-300 group flex flex-col items-center justify-center min-h-[145px]"
+              >
+                <Icon icon="mdi:github" className="text-4xl text-neutral-300 group-hover:text-white transition-colors mb-3" />
+                <div className="text-sm font-bold tracking-wider text-white uppercase font-mono">GitHub</div>
+                <div className="text-[11px] font-mono text-neutral-400 mt-1">@CODExGAMERZ</div>
               </a>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopyUsername}
-              className="inline-flex items-center gap-4 px-6 py-3.5 rounded-xl border border-white/10 bg-[#0A0A0D]/90 cursor-pointer hover:border-brand-red/40 transition-all duration-300 mb-16"
-            >
-              <Icon icon="mdi:content-copy" className="text-brand-red text-base" />
-              <span className="text-base font-mono text-neutral-300">CODExGAMERZ</span>
-              <span className="text-xs text-neutral-500 font-mono">{copyFeedback}</span>
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-white/10 bg-[#0A0A0D]/90 cursor-pointer hover:border-brand-red/40 transition-all duration-300"
+              >
+                <Icon icon="mdi:content-copy" className="text-brand-red text-base" />
+                <span className="text-sm font-mono text-neutral-200">{CONTACT_EMAIL}</span>
+                <span className="text-xs text-neutral-500 font-mono">{copyFeedback}</span>
+              </button>
+
+              <a
+                href={RESUME_PATH}
+                download="Aryan_Resume.pdf"
+                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl border border-brand-red/40 bg-brand-maroon/25 hover:bg-brand-maroon/40 text-xs font-mono uppercase tracking-wider text-white transition-all"
+              >
+                <Icon icon="mdi:file-download-outline" className="text-base text-brand-red" />
+                Download Resume
+              </a>
+
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-white/10 bg-[#0A0A0D]/80 hover:border-pink-500/40 text-xs font-mono text-neutral-400 hover:text-white transition-all"
+              >
+                <Icon icon="mdi:instagram" className="text-base text-pink-400" />
+                @aryannotsinha
+              </a>
+            </div>
 
             <blockquote className="border-l-2 border-brand-red pl-5 italic text-neutral-400 max-w-xl mx-auto text-sm md:text-base leading-relaxed text-left bg-black/35 py-3 pr-4 rounded-r-lg">
               &quot;I enjoy building systems that are efficient, understandable, and genuinely useful — whether
@@ -1177,36 +1293,38 @@ export default function App() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* Footer (Cleaned Up, Zero Duplication) */}
       <footer className="relative py-10 border-t border-white/5 bg-brand-dark z-10">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-8 h-8 rounded border border-white/10 flex items-center justify-center bg-brand-maroon/30 text-brand-red text-xs font-mono font-bold">
-                &lt;&gt;
+              <div className="w-8 h-8 rounded-full border border-white/15 overflow-hidden flex items-center justify-center bg-white">
+                <img src="/avatar.png" alt="Aryan" className="w-full h-full object-cover" />
               </div>
               <span className="text-xs md:text-sm font-mono text-neutral-500">
-                &copy; 2026 Aryan (CODExGAMERZ). Built with <span className="text-brand-red">♥</span> and React + Three.js.
+                &copy; 2026 Aryan (CODExGAMERZ).
               </span>
             </div>
-            <div className="flex items-center gap-4">
-              <span className="text-xs font-mono text-neutral-600">Built with</span>
+            <div className="flex items-center gap-2 text-xs font-mono text-neutral-500">
+              <span>Built with</span>
               <Icon icon="mdi:heart" className="text-brand-red text-sm animate-pulse" />
-              <span className="text-xs font-mono text-neutral-600">&amp; WebGL</span>
+              <span>using React, Three.js &amp; WebGL</span>
             </div>
           </div>
         </div>
       </footer>
 
-      {/* Toast Notification */}
-      <div
-        className={`fixed bottom-6 right-6 z-50 px-6 py-4 rounded-lg bg-[#0A0A0D] border border-brand-red/30 shadow-2xl shadow-black/50 flex items-center gap-3.5 transition-all duration-500 pointer-events-none ${
-          toastVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-        }`}
-      >
-        <Icon icon="mdi:check-circle" className="text-brand-red text-lg" />
-        <span className="text-sm font-medium text-white">{toastMsg}</span>
-      </div>
+      {/* Toast Notification (Conditionally mounted only when visible) */}
+      {toastVisible && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 right-6 z-50 px-6 py-4 rounded-lg bg-[#0A0A0D] border border-brand-red/30 shadow-2xl shadow-black/50 flex items-center gap-3.5 pointer-events-none"
+        >
+          <Icon icon="mdi:check-circle" className="text-brand-red text-lg" />
+          <span className="text-sm font-medium text-white">{toastMsg}</span>
+        </div>
+      )}
     </div>
   );
 }
