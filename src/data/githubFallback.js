@@ -54,9 +54,10 @@ export const fallbackContributionGrid = (() => {
 })();
 
 export const DEFAULT_ACTIVITIES = [
-  { type: 'push', icon: 'mdi:source-commit', color: '#22c55e', title: 'Pushed commits to', repo: 'LogicScope', branch: 'main', time: '2h ago' },
-  { type: 'star', icon: 'mdi:star-outline', color: '#eab308', title: 'Starred', repo: 'google/jax', branch: '', time: '5h ago' },
-  { type: 'fork', icon: 'mdi:source-fork', color: '#8b5cf6', title: 'Forked', repo: 'pytorch/pytorch', branch: '', time: '1d ago' },
-  { type: 'push', icon: 'mdi:source-commit', color: '#22c55e', title: 'Pushed commits to', repo: 'SentinelRAG', branch: 'dev', time: '2d ago' },
-  { type: 'repo', icon: 'mdi:plus-circle-outline', color: '#3b82f6', title: 'Created repository', repo: 'scaffold-agent-skill', branch: '', time: '3d ago' },
+  { type: 'push', icon: 'mdi:source-commit', color: '#22c55e', title: 'Pushed updates to', repo: 'CodexGamerz.github.io', branch: 'main', pushedAt: '2026-12-11T20:15:12Z', time: 'today', url: 'https://github.com/CODExGAMERZ/CodexGamerz.github.io' },
+  { type: 'push', icon: 'mdi:source-commit', color: '#22c55e', title: 'Pushed updates to', repo: 'gpu-quantization-benchmarks', branch: 'main', pushedAt: '2026-10-13T14:57:05Z', time: '2mo ago', url: 'https://github.com/CODExGAMERZ/gpu-quantization-benchmarks' },
+  { type: 'push', icon: 'mdi:source-commit', color: '#22c55e', title: 'Pushed updates to', repo: 'akshar-setu', branch: 'main', pushedAt: '2026-10-02T18:41:18Z', time: '2mo ago', url: 'https://github.com/CODExGAMERZ/akshar-setu' },
+  { type: 'push', icon: 'mdi:source-commit', color: '#22c55e', title: 'Pushed updates to', repo: 'homogenous', branch: 'main', pushedAt: '2026-09-15T02:12:37Z', time: '2mo ago', url: 'https://github.com/CODExGAMERZ/homogenous' },
+  { type: 'push', icon: 'mdi:source-commit', color: '#22c55e', title: 'Pushed updates to', repo: 'JarvisRAG', branch: 'main', pushedAt: '2026-07-01T07:59:44Z', time: '5mo ago', url: 'https://github.com/CODExGAMERZ/JarvisRAG' },
+  { type: 'push', icon: 'mdi:source-commit', color: '#22c55e', title: 'Pushed updates to', repo: 'B.Tech-AI-Tutor-7B', branch: 'main', pushedAt: '2026-06-29T09:06:32Z', time: '5mo ago', url: 'https://github.com/CODExGAMERZ/B.Tech-AI-Tutor-7B' },
 ];

@@ -45,17 +45,55 @@ export default function HeroCore3D({ quality = 'high', reducedMotion = false }) 
     const root = new THREE.Group();
     scene.add(root);
 
-    // 1. Inner Glowing Neural Nucleus
-    const innerGeo = new THREE.IcosahedronGeometry(0.95, 2);
-    const innerMat = new THREE.MeshStandardMaterial({
+    // 1. Inner Avatar Nucleus Core (Double-sided medallion + glowing crimson bezel)
+    const textureLoader = new THREE.TextureLoader();
+    const avatarTex = textureLoader.load('/avatar.png', (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    });
+    avatarTex.colorSpace = THREE.SRGBColorSpace;
+
+    const innerCore = new THREE.Group();
+
+    const bezelGeo = new THREE.TorusGeometry(0.86, 0.055, 20, 64);
+    const bezelMat = new THREE.MeshStandardMaterial({
       color: '#1b0205',
       emissive: '#ff0033',
-      emissiveIntensity: 1.55,
+      emissiveIntensity: 1.4,
       roughness: 0.2,
       metalness: 0.85,
-      flatShading: true,
     });
-    const innerCore = new THREE.Mesh(innerGeo, innerMat);
+    innerCore.add(new THREE.Mesh(bezelGeo, bezelMat));
+
+    const bodyGeo = new THREE.CylinderGeometry(0.85, 0.85, 0.07, 64);
+    bodyGeo.rotateX(Math.PI / 2);
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: '#120204',
+      emissive: '#7f1d1d',
+      emissiveIntensity: 0.45,
+      roughness: 0.3,
+      metalness: 0.8,
+    });
+    innerCore.add(new THREE.Mesh(bodyGeo, bodyMat));
+
+    const faceGeo = new THREE.CircleGeometry(0.84, 64);
+    const faceMat = new THREE.MeshStandardMaterial({
+      map: avatarTex,
+      emissiveMap: avatarTex,
+      emissive: new THREE.Color('#fff5f6'),
+      emissiveIntensity: 0.55,
+      roughness: 0.35,
+      metalness: 0.05,
+    });
+    const frontFace = new THREE.Mesh(faceGeo, faceMat);
+    frontFace.position.z = 0.038;
+    innerCore.add(frontFace);
+
+    const backFace = new THREE.Mesh(faceGeo, faceMat);
+    backFace.position.z = -0.038;
+    backFace.rotation.y = Math.PI;
+    innerCore.add(backFace);
+
     root.add(innerCore);
 
     // 2. Sculpted Obsidian Polyhedral Shell + Edge Lattice
@@ -65,7 +103,7 @@ export default function HeroCore3D({ quality = 'high', reducedMotion = false }) 
       metalness: 0.65,
       roughness: 0.16,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.16,
       flatShading: true,
     });
     const shellMesh = new THREE.Mesh(shellGeo, shellMat);
@@ -212,10 +250,10 @@ export default function HeroCore3D({ quality = 'high', reducedMotion = false }) 
       root.rotation.y += (dragRotY + targetHoverX - root.rotation.y) * 0.08;
       root.rotation.x += (dragRotX + targetHoverY - root.rotation.x) * 0.08;
 
-      innerCore.rotation.y = -t * 0.42;
-      innerCore.rotation.x = Math.sin(t * 0.65) * 0.25;
-      innerCore.scale.setScalar(1 + Math.sin(t * 2.1) * 0.04);
-      innerMat.emissiveIntensity = 1.3 + Math.sin(t * 2.3) * 0.35;
+      innerCore.rotation.y = Math.sin(t * 0.55) * 0.28;
+      innerCore.rotation.x = Math.sin(t * 0.4) * 0.12;
+      innerCore.scale.setScalar(1 + Math.sin(t * 2.1) * 0.035);
+      bezelMat.emissiveIntensity = 1.25 + Math.sin(t * 2.3) * 0.35;
 
       shellMesh.rotation.y = t * 0.18;
       wireCage.rotation.y = t * 0.18;

@@ -623,6 +623,16 @@ export default function App() {
                       className="absolute inset-4 rounded-full border border-white/10 animate-spin-slow"
                       style={{ animationDirection: 'reverse', animationDuration: '12s' }}
                     />
+                    <div className="relative w-32 h-32 rounded-full border-2 border-brand-red/70 overflow-hidden bg-white shadow-[0_0_35px_rgba(185,28,28,0.45)] pulse-ring">
+                      <img
+                        src="/avatar.png"
+                        alt="Aryan (CODExGAMERZ)"
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          e.target.src = 'https://github.com/CODExGAMERZ.png';
+                        }}
+                      />
+                    </div>
                   </div>
                 )}
 
@@ -1154,7 +1164,7 @@ export default function App() {
                     <p className="text-sm md:text-base text-neutral-300 font-light leading-relaxed">
                       <span className="text-neutral-400">{act.title} </span>
                       <a
-                        href={`https://github.com/CODExGAMERZ/${act.repo}`}
+                        href={act.url || `https://github.com/${act.repo.includes('/') ? act.repo : `CODExGAMERZ/${act.repo}`}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-brand-red hover:underline font-bold"

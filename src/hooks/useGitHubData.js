@@ -6,34 +6,61 @@ import {
 } from '../data/githubFallback';
 
 const USERNAME = 'CODExGAMERZ';
+const ACTIVITIES_CACHE_KEY = 'codexgamerz_activities_v1';
+
+function formatRelativeTime(isoString) {
+  if (!isoString) return 'recently';
+  const date = new Date(isoString);
+  const diffMs = Math.max(0, Date.now() - date.getTime());
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffMins < 1) return 'just now';
+  if (diffMins < 60) return `${diffMins}m ago`;
+  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffDays === 1) return 'yesterday';
+  if (diffDays < 30) return `${diffDays}d ago`;
+  const diffMonths = Math.floor(diffDays / 30);
+  if (diffMonths < 12) return `${diffMonths}mo ago`;
+  return `${Math.floor(diffDays / 365)}y ago`;
+}
+
+function getInitialActivities() {
+  try {
+    const raw = localStorage.getItem(ACTIVITIES_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed?.items) && parsed.items.length > 0) {
+        return parsed.items.map((item) => ({
+          ...item,
+          time: item.pushedAt ? formatRelativeTime(item.pushedAt) : item.time,
+        }));
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_ACTIVITIES.map((item) => ({
+    ...item,
+    time: item.pushedAt ? formatRelativeTime(item.pushedAt) : item.time,
+  }));
+}
 
 function parseGitHubEvents(eventsList) {
   const parsed = [];
-  const formatTime = (isoString) => {
-    const date = new Date(isoString);
-    const now = new Date();
-    const diffMs = now - date;
-    const diffMins = Math.floor(diffMs / 60000);
-    const diffHours = Math.floor(diffMs / 3600000);
-    const diffDays = Math.floor(diffMs / 86400000);
-
-    if (diffMins < 60) return `${diffMins || 1}m ago`;
-    if (diffHours < 24) return `${diffHours}h ago`;
-    if (diffDays === 1) return 'yesterday';
-    return `${diffDays}d ago`;
-  };
-
   const getShortRepoName = (fullName) => fullName.replace(/^CODExGAMERZ\//, '');
 
   eventsList.forEach((e) => {
     if (parsed.length >= 6) return;
 
     let item = null;
-    const timeStr = formatTime(e.created_at);
+    const timeStr = formatRelativeTime(e.created_at);
     const repoName = getShortRepoName(e.repo.name);
+    const repoUrl = `https://github.com/${e.repo.name}`;
 
     if (e.type === 'PushEvent') {
-      const commitCount = e.payload?.commits?.length || 1;
+      const commitCount = e.payload?.commits?.length || e.payload?.size || e.payload?.distinct_size || 1;
       const commitText = commitCount === 1 ? 'commit' : 'commits';
       const branch = e.payload?.ref?.replace('refs/heads/', '') || 'main';
       item = {
@@ -43,7 +70,9 @@ function parseGitHubEvents(eventsList) {
         title: `Pushed ${commitCount} ${commitText} to`,
         repo: repoName,
         branch,
+        pushedAt: e.created_at,
         time: timeStr,
+        url: repoUrl,
       };
     } else if (e.type === 'WatchEvent' && e.payload?.action === 'started') {
       item = {
@@ -53,7 +82,9 @@ function parseGitHubEvents(eventsList) {
         title: 'Starred',
         repo: repoName,
         branch: '',
+        pushedAt: e.created_at,
         time: timeStr,
+        url: repoUrl,
       };
     } else if (e.type === 'ForkEvent') {
       item = {
@@ -63,7 +94,9 @@ function parseGitHubEvents(eventsList) {
         title: 'Forked',
         repo: repoName,
         branch: '',
+        pushedAt: e.created_at,
         time: timeStr,
+        url: repoUrl,
       };
     } else if (e.type === 'CreateEvent') {
       const refType = e.payload?.ref_type;
@@ -75,18 +108,22 @@ function parseGitHubEvents(eventsList) {
           title: 'Created repository',
           repo: repoName,
           branch: '',
+          pushedAt: e.created_at,
           time: timeStr,
+          url: repoUrl,
         };
-      } else if (refType === 'branch') {
-        const branchName = e.payload?.ref;
+      } else if (refType === 'branch' || refType === 'tag') {
+        const refName = e.payload?.ref;
         item = {
           type: 'branch',
-          icon: 'mdi:source-branch',
+          icon: refType === 'tag' ? 'mdi:tag-outline' : 'mdi:source-branch',
           color: '#06b6d4',
-          title: `Created branch ${branchName} in`,
+          title: `Created ${refType} ${refName} in`,
           repo: repoName,
           branch: '',
+          pushedAt: e.created_at,
           time: timeStr,
+          url: repoUrl,
         };
       }
     } else if (e.type === 'PullRequestEvent') {
@@ -98,7 +135,34 @@ function parseGitHubEvents(eventsList) {
         title: `${action.charAt(0).toUpperCase() + action.slice(1)} PR in`,
         repo: repoName,
         branch: '',
+        pushedAt: e.created_at,
         time: timeStr,
+        url: repoUrl,
+      };
+    } else if (e.type === 'ReleaseEvent') {
+      const tag = e.payload?.release?.tag_name || 'release';
+      item = {
+        type: 'release',
+        icon: 'mdi:tag-outline',
+        color: '#f59e0b',
+        title: `Published ${tag} in`,
+        repo: repoName,
+        branch: '',
+        pushedAt: e.created_at,
+        time: timeStr,
+        url: repoUrl,
+      };
+    } else if (e.type === 'PublicEvent') {
+      item = {
+        type: 'repo',
+        icon: 'mdi:earth',
+        color: '#3b82f6',
+        title: 'Open-sourced',
+        repo: repoName,
+        branch: '',
+        pushedAt: e.created_at,
+        time: timeStr,
+        url: repoUrl,
       };
     }
 
@@ -108,13 +172,31 @@ function parseGitHubEvents(eventsList) {
   return parsed;
 }
 
+function parsePushedRepos(reposList) {
+  if (!Array.isArray(reposList)) return [];
+  return reposList
+    .filter((repo) => repo && repo.name && repo.name.toLowerCase() !== USERNAME.toLowerCase() && repo.pushed_at)
+    .slice(0, 6)
+    .map((repo) => ({
+      type: repo.fork ? 'fork' : 'push',
+      icon: repo.fork ? 'mdi:source-fork' : 'mdi:source-commit',
+      color: repo.fork ? '#8b5cf6' : '#22c55e',
+      title: repo.fork ? 'Updated fork' : 'Pushed updates to',
+      repo: repo.name,
+      branch: repo.default_branch || 'main',
+      pushedAt: repo.pushed_at,
+      time: formatRelativeTime(repo.pushed_at),
+      url: repo.html_url || `https://github.com/${USERNAME}/${repo.name}`,
+    }));
+}
+
 export default function useGitHubData() {
   const [rawContributions, setRawContributions] = useState(realGitHubSnapshot);
   const [selectedYear, setSelectedYear] = useState('last');
   const [availableYears, setAvailableYears] = useState(['last', '2026', '2025']);
   const [contribLoading, setContribLoading] = useState(false);
-  const [activities, setActivities] = useState(DEFAULT_ACTIVITIES);
-  const [gitStats, setGitStats] = useState({ repos: 25, followers: 9, following: 4 });
+  const [activities, setActivities] = useState(getInitialActivities);
+  const [gitStats, setGitStats] = useState({ repos: 27, followers: 9, following: 4 });
 
   // Contributions polling
   useEffect(() => {
@@ -242,7 +324,7 @@ export default function useGitHubData() {
       fetch(`https://api.github.com/users/${USERNAME}?t=${Date.now()}`, {
         headers: { Accept: 'application/vnd.github.v3+json' },
       })
-        .then((res) => res.json())
+        .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (isMounted && data && data.public_repos !== undefined) {
             setGitStats({
@@ -256,32 +338,67 @@ export default function useGitHubData() {
     };
 
     fetchUserStats();
-    const interval = setInterval(fetchUserStats, 60000);
+    const interval = setInterval(fetchUserStats, 300000);
     return () => {
       isMounted = false;
       clearInterval(interval);
     };
   }, []);
 
-  // Recent events polling
+  // Recent events + recently pushed repos polling
   useEffect(() => {
     let isMounted = true;
-    const fetchEvents = () => {
-      fetch(`https://api.github.com/users/${USERNAME}/events?per_page=30&t=${Date.now()}`, {
-        headers: { Accept: 'application/vnd.github.v3+json' },
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          if (isMounted && Array.isArray(data)) {
-            const parsed = parseGitHubEvents(data);
-            if (parsed.length > 0) setActivities(parsed);
+    const fetchEvents = async () => {
+      let merged = [];
+      try {
+        const res = await fetch(`https://api.github.com/users/${USERNAME}/events/public?per_page=30&t=${Date.now()}`, {
+          headers: { Accept: 'application/vnd.github.v3+json' },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            merged = parseGitHubEvents(data);
           }
-        })
-        .catch((err) => console.error('Error fetching events:', err));
+        }
+      } catch (err) {
+        console.warn('Error fetching public events:', err);
+      }
+
+      if (merged.length < 5) {
+        try {
+          const repoRes = await fetch(
+            `https://api.github.com/users/${USERNAME}/repos?sort=pushed&per_page=8&t=${Date.now()}`,
+            { headers: { Accept: 'application/vnd.github.v3+json' } }
+          );
+          if (repoRes.ok) {
+            const repoData = await repoRes.json();
+            const repoActivities = parsePushedRepos(repoData);
+            const seenRepos = new Set(merged.map((m) => m.repo.toLowerCase()));
+            for (const item of repoActivities) {
+              if (!seenRepos.has(item.repo.toLowerCase())) {
+                merged.push(item);
+                seenRepos.add(item.repo.toLowerCase());
+              }
+              if (merged.length >= 6) break;
+            }
+          }
+        } catch (err) {
+          console.warn('Error fetching pushed repos fallback:', err);
+        }
+      }
+
+      if (isMounted && merged.length > 0) {
+        setActivities(merged.slice(0, 6));
+        try {
+          localStorage.setItem(ACTIVITIES_CACHE_KEY, JSON.stringify({ items: merged.slice(0, 6) }));
+        } catch {
+          // ignore storage errors
+        }
+      }
     };
 
     fetchEvents();
-    const interval = setInterval(fetchEvents, 60000);
+    const interval = setInterval(fetchEvents, 300000);
     return () => {
       isMounted = false;
       clearInterval(interval);
