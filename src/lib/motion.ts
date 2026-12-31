@@ -3,14 +3,9 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export function isFinePointer(): boolean {
+function isFinePointer(): boolean {
   if (typeof window === 'undefined') return false;
   return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-}
-
-export function isPhoneViewport(): boolean {
-  if (typeof window === 'undefined') return false;
-  return window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
 }
 
 /**

@@ -6,7 +6,7 @@ import type { SceneHandle } from './neuralBackground';
 
 export type CameraPresetKey = 'iso' | 'low' | 'top';
 
-export const CAMERA_PRESETS: Record<CameraPresetKey, { yaw: number; pitch: number; dist: number; label: string }> = {
+const CAMERA_PRESETS: Record<CameraPresetKey, { yaw: number; pitch: number; dist: number; label: string }> = {
   iso: { yaw: -0.45, pitch: 0.62, dist: 15.5, label: 'Isometric' },
   low: { yaw: 0.18, pitch: 0.34, dist: 14.5, label: 'Skyline' },
   top: { yaw: 0.0, pitch: 1.25, dist: 16.0, label: 'Top View' },

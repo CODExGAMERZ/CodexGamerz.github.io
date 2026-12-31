@@ -24,7 +24,7 @@ let state: PerfState = {
   isPhone: false,
 };
 
-export function probeWebGL(): boolean {
+function probeWebGL(): boolean {
   if (cachedWebGL !== null) return cachedWebGL;
   if (typeof window === 'undefined') return false;
   try {
@@ -101,11 +101,6 @@ function init(): void {
   mqPhone.addEventListener('change', onDeviceChange);
 }
 
-export function getPerfState(): PerfState {
-  init();
-  return state;
-}
-
 export function subscribePerfState(fn: (s: PerfState) => void): () => void {
   init();
   listeners.add(fn);
@@ -115,7 +110,7 @@ export function subscribePerfState(fn: (s: PerfState) => void): () => void {
   };
 }
 
-export function setRenderMode(mode: RenderMode): void {
+function setRenderMode(mode: RenderMode): void {
   init();
   try {
     window.localStorage.setItem(STORAGE_KEY, mode);

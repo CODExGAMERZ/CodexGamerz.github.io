@@ -36,7 +36,7 @@ interface PersistedCache {
   gitStats?: GitStats;
 }
 
-export function formatRelativeTime(isoString: string): string {
+function formatRelativeTime(isoString: string): string {
   if (!isoString) return 'recently';
   const date = new Date(isoString);
   const diffMs = Math.max(0, Date.now() - date.getTime());
@@ -385,7 +385,7 @@ async function fetchActivities(): Promise<ActivityItem[] | null> {
   return merged.length > 0 ? merged.slice(0, 6) : null;
 }
 
-export async function refreshGitHubData(force = false): Promise<void> {
+async function refreshGitHubData(force = false): Promise<void> {
   if (typeof window === 'undefined') return;
   if (!force && state.lastUpdated && Date.now() - state.lastUpdated < REFRESH_TTL_MS) {
     return;

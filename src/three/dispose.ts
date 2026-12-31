@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export function disposeMaterial(material: THREE.Material | THREE.Material[] | null | undefined): void {
+function disposeMaterial(material: THREE.Material | THREE.Material[] | null | undefined): void {
   if (!material) return;
   const materials = Array.isArray(material) ? material : [material];
   materials.forEach((mat) => {

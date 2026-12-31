@@ -11,7 +11,6 @@ export interface InterestItem {
   icon: ProjectIconKey;
   title: string;
   desc: string;
-  shape: string;
 }
 
 export const TECH_CATEGORIES: readonly TechCategory[] = [
@@ -95,36 +94,30 @@ export const INTERESTS: readonly InterestItem[] = [
     icon: 'cpu',
     title: 'AI & Machine Learning',
     desc: 'Neural networks, classification, and intelligent automation',
-    shape: 'icosahedron',
   },
   {
     icon: 'brain',
     title: 'Deep Learning & Transformers',
     desc: 'Attention mechanisms, GPT architectures, and training from scratch',
-    shape: 'torusKnot',
   },
   {
     icon: 'layers',
     title: 'Hybrid AI Systems',
     desc: 'Combining traditional ML, vector DBs, and LLMs for robust pipelines',
-    shape: 'octahedron',
   },
   {
     icon: 'zap',
     title: 'Local AI & Inference Optimization',
     desc: 'Running models on consumer hardware with minimal latency',
-    shape: 'dodecahedron',
   },
   {
     icon: 'compiler',
     title: 'Developer Tooling & Static Analysis',
     desc: 'Linting integrations, code assistants, and compiler toolchains',
-    shape: 'box',
   },
   {
     icon: 'codescope',
     title: 'Performance-First Web Engineering',
     desc: 'Caching, resilient UIs, and zero-dependency architectures',
-    shape: 'tetrahedron',
   },
 ];

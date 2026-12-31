@@ -19,7 +19,7 @@ export interface ActivityItem {
   url: string;
 }
 
-export const activeContributionsMap: Record<string, [number, number]> = {
+const activeContributionsMap: Record<string, [number, number]> = {
   '2026-02-08': [2, 14], '2026-02-22': [1, 5], '2026-05-10': [1, 1], '2026-05-24': [1, 3],
   '2026-05-31': [3, 21], '2026-06-14': [2, 13], '2026-06-21': [3, 27], '2026-07-05': [1, 1],
   '2026-02-09': [1, 1], '2026-02-23': [1, 1], '2026-05-11': [1, 4], '2026-06-15': [1, 8],

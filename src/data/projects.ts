@@ -499,7 +499,7 @@ export const PROJECTS: readonly Project[] = [
   },
 ];
 
-export const TOOLKIT_ONLY_SKILLS = new Set(['verilog', 'lm studio', 'next.js', 'websockets']);
+const TOOLKIT_ONLY_SKILLS = new Set(['verilog', 'lm studio', 'next.js', 'websockets']);
 
 const SKILL_MATCH_RULES: Record<string, RegExp> = {
   c: /\bc(\/c\+\+)?\b/i,

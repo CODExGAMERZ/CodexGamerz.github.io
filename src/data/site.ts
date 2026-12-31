@@ -21,7 +21,6 @@ export const SITE = {
   resumePath: '/Aryan_Resume.pdf',
   resumeFilename: 'Aryan_Resume.pdf',
   avatarPath: '/avatar.png',
-  avatarFallbackUrl: 'https://github.com/CODExGAMERZ.png',
 } as const;
 
 export const NAV_ITEMS = [

@@ -26,7 +26,6 @@
   let hoveredDay = $state<ContributionDay | null>(null);
   let activePreset = $state<CameraPresetKey>('iso');
   let sceneReady = $state(false);
-  let mountCount = $state(0);
 
   let cityHostEl = $state<HTMLDivElement | null>(null);
   let viewGroupEl = $state<HTMLDivElement | null>(null);
@@ -84,7 +83,6 @@
         cancelMount = null;
         void import('../three/contributionCity').then((mod) => {
           if (disposed || !showCity || !perf?.is3DEnabled || cityHandle) return;
-          mountCount += 1;
           activePreset = 'iso';
           cityHandle = mod.mount(host, {
             contributionGrid: computed.contributionGrid,
@@ -274,7 +272,6 @@
   {#if showCity || !hydrated}
     <div
       class="relative w-full h-[320px] sm:h-[360px] rounded-xl border border-white/8 bg-[#050507] overflow-hidden"
-      data-city-mounts={mountCount}
     >
       <!-- Skeleton handoff -->
       <div
