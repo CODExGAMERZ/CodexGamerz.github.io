@@ -3,6 +3,7 @@ import svelte from '@astrojs/svelte';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  site: 'https://codexgamerz.github.io',
   output: 'static',
   outDir: './docs',
   build: {

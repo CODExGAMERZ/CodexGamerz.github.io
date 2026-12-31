@@ -2,13 +2,17 @@ export const SITE = {
   name: 'Aryan',
   handle: 'CODExGAMERZ',
   title: 'Aryan (CODExGAMERZ) — AI Engineer & ML Developer Portfolio',
+  url: 'https://codexgamerz.github.io',
   description:
-    'Portfolio of Aryan (CODExGAMERZ) — AI Engineer, ML Developer, and Software Builder specializing in AI systems, developer tools, and performance-focused software.',
+    'Interactive 3D portfolio of Aryan (CODExGAMERZ) — AI Engineer & Systems Developer building local-first LLMs, agentic CLIs, custom Transformers, and offline developer tools with Astro, Svelte, TypeScript, and Three.js.',
   keywords:
-    'Aryan, CODExGAMERZ, AI Engineer, ML Developer, Portfolio, Python, PyTorch, TensorFlow, Deep Learning',
-  ogTitle: 'Aryan (CODExGAMERZ) — AI Engineer Portfolio',
+    'Aryan, CODExGAMERZ, AI Engineer, ML Developer, Systems Developer, Portfolio, Local-First AI, Agentic AI, Python, TypeScript, PyTorch, TensorFlow, Deep Learning, Astro, Svelte, Three.js, WebGL',
+  ogTitle: 'Aryan (CODExGAMERZ) — AI Engineer & Systems Developer Portfolio',
   ogDescription:
-    'Building AI systems, developer tools, and performance-focused software designed for real-world usage.',
+    'Local-first AI systems, coding agents, custom Transformers, and offline developer tools — presented in an interactive Astro, Svelte, and Three.js 3D portfolio.',
+  ogImage: 'https://codexgamerz.github.io/avatar.png',
+  ogImageAlt: 'Aryan (CODExGAMERZ) avatar',
+  twitterHandle: '@CODExGAMERZ1',
   location: 'India',
   education: "B.Tech CSE '29",
   contactEmail: 'aryansinha1920@gmail.com',
@@ -39,6 +43,6 @@ export const TYPING_WORDS = [
 
 export const DEFAULT_GIT_STATS = {
   repos: 27,
-  followers: 9,
-  following: 4,
+  followers: 13,
+  following: 6,
 } as const;

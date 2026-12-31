@@ -1,5 +1,11 @@
 {
   "name": "codexgamerz-github-io",
+  "description": "Interactive 3D developer portfolio of Aryan (CODExGAMERZ) built with Astro 7, Svelte 5, TypeScript, Tailwind CSS v4, and Three.js.",
+  "homepage": "https://codexgamerz.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CODExGAMERZ/CodexGamerz.github.io.git"
+  },
   "private": true,
   "version": "0.0.0",
   "type": "module",
