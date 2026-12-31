@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE.title, description = SITE.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={SITE.keywords} />
+    <meta name="author" content={`${SITE.name} (${SITE.handle})`} />
+    <meta name="theme-color" content="#050507" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={SITE.ogTitle} />
+    <meta property="og:description" content={SITE.ogDescription} />
+    <meta property="og:type" content="website" />
+
+    <!-- Non-blocking Fonts (display=swap) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="google-fonts-css"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+      media="print"
+    />
+    <script is:inline>
+      const f = document.getElementById('google-fonts-css');
+      if (f) f.addEventListener('load', () => { f.media = 'all'; }, { once: true });
+      if (f && f.sheet) f.media = 'all';
+    </script>
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+      />
+    </noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href={SITE.avatarPath} />
+    <link rel="apple-touch-icon" href={SITE.avatarPath} />
+    <noscript>
+      <style>
+        [data-reveal] { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+  </head>
+  <body class="relative min-h-screen bg-obsidian text-[#F5F5F7]">
+    <slot />
+    <script>
+      const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || typeof IntersectionObserver === 'undefined') {
+        els.forEach((el) => el.classList.add('is-revealed'));
+      } else {
+        const vh = window.innerHeight || 900;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+        );
+
+        for (const el of els) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.96) {
+            el.classList.add('is-revealed');
+          } else {
+            observer.observe(el);
+          }
+        }
+
+        // Reveal target section immediately when navigating via hash links or nav clicks
+        const revealSection = (id?: string) => {
+          const section = id ? document.getElementById(id) : null;
+          if (!section) return;
+          section.querySelectorAll<HTMLElement>('[data-reveal]').forEach((child) => {
+            child.classList.add('is-revealed');
+            observer.unobserve(child);
+          });
+        };
+
+        window.addEventListener('portfolio:reveal-section', (e) => {
+          revealSection((e as CustomEvent<{ id?: string }>).detail?.id);
+        });
+
+        window.addEventListener('hashchange', () => {
+          revealSection(window.location.hash.replace(/^#/, ''));
+        });
+
+        if (window.location.hash) {
+          revealSection(window.location.hash.replace(/^#/, ''));
+        }
+      }
+    </script>
+  </body>
+</html>

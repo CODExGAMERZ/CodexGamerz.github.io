@@ -1,0 +1,86 @@
+---
+import { INTERESTS } from '../data/skills';
+import ProjectIcon from './ProjectIcon.astro';
+---
+
+<section id="interests" class="section-blend section-blend--ember py-20 md:py-24 scroll-mt-16">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+    <div class="text-center mb-14" data-reveal>
+      <div class="text-xs font-mono tracking-widest text-[#FF5C6C] uppercase mb-3">// Research</div>
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight uppercase text-[#F5F5F7] leading-tight">
+        Research <span class="gradient-text">Interests</span>
+      </h2>
+      <p class="text-base text-[#A3A3A3] max-w-md mx-auto mt-3">
+        Topics I&apos;m passionate about exploring and building with.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[1360px] mx-auto">
+      {INTERESTS.map((interest, idx) => (
+        <div data-reveal data-reveal-delay={String((idx % 3) + 1)}>
+          <article
+            data-tilt-card
+            class="interest-card surface-card tilt-card group p-6 md:p-7 flex items-start gap-4 md:gap-5 min-h-[152px] h-full"
+          >
+            <div class="interest-icon w-12 h-12 rounded-xl border border-white/12 flex items-center justify-center bg-[#B91C1C]/20 text-[#FF5C6C] flex-shrink-0">
+              <ProjectIcon name={interest.icon} class="w-6 h-6" />
+            </div>
+            <div class="min-w-0">
+              <h3 class="interest-title text-base md:text-lg font-bold text-[#F5F5F7] mb-2 leading-snug">
+                {interest.title}
+              </h3>
+              <p class="text-sm text-[#A3A3A3] leading-relaxed">
+                {interest.desc}
+              </p>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .interest-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, rgba(14, 14, 20, 0.92) 0%, rgba(18, 12, 18, 0.9) 100%);
+    transition:
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .interest-icon {
+    transition:
+      background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .interest-title {
+    transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .interest-card:hover {
+      border-color: rgba(255, 92, 108, 0.52);
+      box-shadow:
+        0 24px 50px -20px rgba(0, 0, 0, 0.9),
+        0 0 28px rgba(255, 0, 51, 0.2);
+    }
+
+    .interest-card:hover .interest-icon {
+      background: linear-gradient(135deg, #B91C1C 0%, #C2410C 100%);
+      border-color: rgba(255, 138, 76, 0.65);
+      color: #FFFFFF;
+      transform: scale(1.06);
+      box-shadow: 0 0 18px rgba(255, 0, 51, 0.45);
+    }
+
+    .interest-card:hover .interest-title {
+      color: #FF5C6C;
+    }
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+import HeroTyping from '../islands/HeroTyping.svelte';
+import HeroStats from '../islands/HeroStats.svelte';
+import HeroCoreHost from '../islands/HeroCoreHost.svelte';
+import ResumeButton from '../islands/ResumeButton.svelte';
+---
+
+<section class="relative min-h-[100svh] flex items-center justify-center pt-20 pb-16 lg:pb-20 overflow-x-clip z-10">
+  <div class="absolute inset-0 dot-pattern opacity-25 pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 w-full py-4 sm:py-8">
+    <div class="flex flex-col lg:flex-row items-center gap-12 xl:gap-20">
+      <!-- Left Column: Instant Static HTML LCP -->
+      <div class="flex-1 min-w-0 text-center lg:text-left">
+        <h1 class="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[0.96] mb-6 text-[#F5F5F7]">
+          Hey, I&apos;m <span class="gradient-text inline-block">{SITE.name}</span>
+        </h1>
+
+        <div class="min-h-[2.4rem] mb-6 text-lg md:text-2xl font-semibold text-[#D4D4D8] font-mono">
+          <HeroTyping client:idle />
+        </div>
+
+        <p class="text-base md:text-lg text-[#D4D4D8] leading-relaxed max-w-xl mb-9 mx-auto lg:mx-0">
+          I build <strong class="text-[#F5F5F7]">AI systems, developer tools, and performance-focused software</strong> designed for
+          real-world usage — not just prototypes. From custom-trained LLMs to compiler-integrated IDEs.
+        </p>
+
+        <!-- 3 Magnetic CTA Buttons (desktop fine-pointer only, 8px max pull) -->
+        <div class="flex flex-wrap items-center gap-3.5 justify-center lg:justify-start">
+          <a href="#projects" data-magnetic="8" class="btn btn-primary px-6">
+            <span>View Projects</span>
+            <Icon name="mdi:arrow-right" class="w-4 h-4" />
+          </a>
+
+          <ResumeButton client:idle variant="secondary" label="Download Resume" magnetic={true} className="px-6" />
+
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic="8"
+            class="btn btn-ghost px-6"
+          >
+            <Icon name="mdi:github" class="w-4 h-4" />
+            <span>GitHub Profile</span>
+          </a>
+        </div>
+
+        <div class="mt-11">
+          <HeroStats client:idle />
+        </div>
+      </div>
+
+      <!-- Right Column: Same 3D Character Core + Creator Card -->
+      <div class="w-full max-w-xl lg:w-[520px] lg:max-w-none flex flex-col items-center">
+        <HeroCoreHost client:idle />
+
+        <div
+          data-tilt-card
+          class="relative z-20 mt-3 w-full max-w-[520px] surface-card card-interactive tilt-card px-5 sm:px-6 py-4"
+        >
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-full border-2 border-[#FF5C6C]/70 overflow-hidden flex-shrink-0 bg-white pulse-ring">
+                <img
+                  src={SITE.avatarPath}
+                  alt={`${SITE.name} (${SITE.handle})`}
+                  width="56"
+                  height="56"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="text-left">
+                <div class="flex flex-wrap items-center gap-2">
+                  <p class="text-base font-bold text-[#F5F5F7] tracking-tight m-0">{SITE.name}</p>
+                  <span class="text-[11px] font-mono text-[#FF5C6C] bg-[#B91C1C]/20 border border-[#FF5C6C]/35 px-2 py-0.5 rounded-lg">
+                    @{SITE.handle}
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[#A3A3A3] mt-1.5">
+                  <span class="inline-flex items-center gap-1">
+                    <Icon name="mdi:map-marker-outline" class="w-3.5 h-3.5 text-[#FF5C6C]" />
+                    {SITE.location}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span class="inline-flex items-center gap-1">
+                    <Icon name="mdi:school-outline" class="w-3.5 h-3.5 text-[#FF5C6C]" />
+                    {SITE.education}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+                class="btn btn-icon"
+              >
+                <Icon name="mdi:github" class="w-5 h-5" />
+              </a>
+              <a
+                href={SITE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                class="btn btn-icon"
+              >
+                <Icon name="mdi:linkedin" class="w-5 h-5" />
+              </a>
+              <a
+                href={`mailto:${SITE.contactEmail}`}
+                aria-label="Email Aryan"
+                title={SITE.contactEmail}
+                class="btn btn-icon"
+              >
+                <Icon name="mdi:email-outline" class="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator (desktop only) -->
+  <div class="hidden lg:flex absolute bottom-4 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 pointer-events-none" aria-hidden="true">
+    <span class="text-[11px] font-mono tracking-widest text-[#A3A3A3] uppercase">Scroll</span>
+    <div class="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center p-1">
+      <div class="w-1 h-2 bg-[#FF5C6C] rounded-full scroll-dot"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { attachMagnetic, attachTilt } from '../lib/motion';
+
+  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+    const pull = Number(el.dataset.magnetic || 8);
+    attachMagnetic(el, pull);
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-tilt-card]').forEach((el) => {
+    attachTilt(el, { maxRotation: 5, scale: 1.01 });
+  });
+</script>
