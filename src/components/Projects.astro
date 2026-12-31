@@ -1,0 +1,37 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+import ProjectExplorer from '../islands/ProjectExplorer.svelte';
+---
+
+<section id="projects" class="section-blend py-20 md:py-24 scroll-mt-16">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+    <div class="text-center mb-10" data-reveal>
+      <div class="text-xs font-mono tracking-widest text-[#FF5C6C] uppercase mb-3">
+        // Featured Work
+      </div>
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight uppercase text-[#F5F5F7] leading-tight">
+        Projects &amp; <span class="gradient-text">Builds</span>
+      </h2>
+      <p class="text-base text-[#A3A3A3] max-w-xl mx-auto mt-3">
+        Flagship AI systems, custom-trained Transformers, and offline developer tools with benchmarks and pipeline diagrams.
+      </p>
+    </div>
+
+    <div data-reveal data-reveal-delay="1">
+      <ProjectExplorer client:visible />
+    </div>
+
+    <div class="text-center mt-14" data-reveal data-reveal-delay="2">
+      <a
+        href={`${SITE.githubUrl}?tab=repositories`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary px-7"
+      >
+        <span>View All Repositories</span>
+        <Icon name="mdi:arrow-right" class="w-4 h-4" />
+      </a>
+    </div>
+  </div>
+</section>

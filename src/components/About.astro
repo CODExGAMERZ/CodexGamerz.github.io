@@ -1,0 +1,67 @@
+---
+import { computePortfolioStats } from '../data/projects';
+import { DEFAULT_GIT_STATS } from '../data/site';
+import InteractiveTerminal from '../islands/InteractiveTerminal.svelte';
+
+const portfolioStats = computePortfolioStats();
+---
+
+<section id="about" class="section-blend py-20 md:py-24 scroll-mt-16">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+    <div class="flex flex-col lg:flex-row gap-14 xl:gap-24 items-center">
+      <div class="flex-1 w-full" data-reveal>
+        <InteractiveTerminal
+          client:visible
+          portfolioStats={portfolioStats}
+          initialRepos={DEFAULT_GIT_STATS.repos}
+        />
+      </div>
+
+      <div class="flex-1" data-reveal data-reveal-delay="1">
+        <div class="text-xs font-mono tracking-widest text-[#FF5C6C] uppercase mb-3">// About Me</div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight uppercase mb-6 text-[#F5F5F7] leading-tight">
+          Crafting Intelligent <br />
+          <span class="gradient-text">Systems</span>
+        </h2>
+        <p class="text-base md:text-lg text-[#D4D4D8] leading-relaxed mb-6">
+          I specialize in building{' '}
+          <strong class="text-[#F5F5F7] font-semibold">
+            performance-first developer tooling, local-first machine learning pipelines, and hybrid AI systems
+          </strong>{' '}
+          optimized for low-latency execution, hardware efficiency, and absolute data privacy.
+        </p>
+        <p class="text-base md:text-lg text-[#D4D4D8] leading-relaxed mb-8">
+          My work focuses on shifting complex computational workloads directly back to client hardware through
+          optimized architectures, lightweight compilers, and custom local runtimes.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" data-reveal data-reveal-delay="2">
+          <div class="p-5 surface-card card-interactive text-center">
+            <div class="text-3xl md:text-4xl font-black text-[#FF5C6C] tabular-nums">
+              {portfolioStats.totalBuilt}+
+            </div>
+            <div class="text-xs text-[#A3A3A3] mt-2 uppercase tracking-wider font-mono">
+              Projects Built
+            </div>
+          </div>
+          <div class="p-5 surface-card card-interactive text-center">
+            <div class="text-3xl md:text-4xl font-black text-[#FF5C6C] tabular-nums">
+              {portfolioStats.aiMlSystems}+
+            </div>
+            <div class="text-xs text-[#A3A3A3] mt-2 uppercase tracking-wider font-mono">
+              AI / ML Systems
+            </div>
+          </div>
+          <div class="p-5 surface-card card-interactive text-center">
+            <div class="text-3xl md:text-4xl font-black text-[#FF5C6C] tabular-nums">
+              {portfolioStats.liveDemos}+
+            </div>
+            <div class="text-xs text-[#A3A3A3] mt-2 uppercase tracking-wider font-mono">
+              Live Demos
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

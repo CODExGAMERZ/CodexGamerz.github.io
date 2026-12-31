@@ -1,0 +1,1 @@
+import{i as e,r as t}from"./motion.BYPQjE39.js";document.querySelectorAll(`[data-magnetic]`).forEach(e=>{let n=Number(e.dataset.magnetic||8);t(e,n)}),document.querySelectorAll(`[data-tilt-card]`).forEach(t=>{e(t,{maxRotation:5,scale:1.01})});

@@ -1,3 +1,10 @@
+# Dependencies & build caches
+node_modules
+dist
+dist-ssr
+.astro
+*.local
+
 # Logs
 logs
 *.log
@@ -7,16 +14,40 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Local planning, tracking & scratch docs
+PLAN.md
+plan.md
+update.md
+UPDATE.md
+TODO.md
+todo.md
+NOTES.md
+notes.md
+SCRATCH.md
+scratch.md
+*.local.md
+*.tmp
+*.bak
+*.orig
 
-# Editor directories and files
+# Local audit reports & temporary screenshots
+lighthouse*.json
+lighthouse*.html
+verify-*.png
+verify-*.mjs
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.suo
 *.ntvs*
 *.njsproj

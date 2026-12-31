@@ -1,0 +1,80 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+import ContactBeaconHost from '../islands/ContactBeaconHost.svelte';
+import CopyEmailButton from '../islands/CopyEmailButton.svelte';
+import ResumeButton from '../islands/ResumeButton.svelte';
+---
+
+<section id="contact" class="section-blend py-20 md:py-24 overflow-hidden scroll-mt-16">
+  <div class="absolute inset-0 dot-pattern opacity-15 pointer-events-none" aria-hidden="true"></div>
+
+  <ContactBeaconHost client:visible />
+
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 relative z-10">
+    <div class="max-w-3xl mx-auto text-center" data-reveal>
+      <div class="text-xs font-mono tracking-widest text-[#FF5C6C] uppercase mb-3">// Get In Touch</div>
+      <h2 class="text-3xl md:text-6xl font-extrabold tracking-tight uppercase mb-6 text-[#F5F5F7] leading-tight">
+        Let&apos;s <span class="gradient-text">Connect</span>
+      </h2>
+      <p class="text-base md:text-lg text-[#D4D4D8] leading-relaxed mb-12">
+        Seeking AI Engineer / ML Engineer roles and systems collaborations. Reach out directly below.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-3xl mx-auto mb-10" data-reveal data-reveal-delay="1">
+        <a
+          href={`mailto:${SITE.contactEmail}`}
+          class="surface-card card-interactive p-6 flex flex-col items-center justify-center min-h-[145px] no-underline"
+        >
+          <Icon name="mdi:email-outline" class="w-9 h-9 text-[#FF5C6C] mb-3" />
+          <div class="text-sm font-bold tracking-wider text-[#F5F5F7] uppercase font-mono">Email</div>
+          <div class="text-xs font-mono text-[#A3A3A3] mt-1 truncate max-w-full">{SITE.contactEmail}</div>
+        </a>
+
+        <a
+          href={SITE.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="surface-card card-interactive p-6 flex flex-col items-center justify-center min-h-[145px] no-underline"
+        >
+          <Icon name="mdi:linkedin" class="w-9 h-9 text-sky-400 mb-3" />
+          <div class="text-sm font-bold tracking-wider text-[#F5F5F7] uppercase font-mono">LinkedIn</div>
+          <div class="text-xs font-mono text-[#A3A3A3] mt-1">{SITE.linkedinHandle}</div>
+        </a>
+
+        <a
+          href={SITE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="surface-card card-interactive p-6 flex flex-col items-center justify-center min-h-[145px] no-underline"
+        >
+          <Icon name="mdi:github" class="w-9 h-9 text-[#F5F5F7] mb-3" />
+          <div class="text-sm font-bold tracking-wider text-[#F5F5F7] uppercase font-mono">GitHub</div>
+          <div class="text-xs font-mono text-[#A3A3A3] mt-1">@{SITE.handle}</div>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-14" data-reveal data-reveal-delay="2">
+        <CopyEmailButton client:visible />
+
+        <ResumeButton client:visible variant="primary" label="Download Resume" className="px-5" />
+
+        <a
+          href={SITE.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost px-4 font-mono normal-case tracking-normal text-xs"
+        >
+          <Icon name="mdi:instagram" class="w-4 h-4 text-pink-400" />
+          <span class="sr-only">Instagram </span>
+          <span>{SITE.instagramHandle}</span>
+        </a>
+      </div>
+
+      <blockquote class="border-l-2 border-[#FF5C6C] pl-5 italic text-[#D4D4D8] max-w-xl mx-auto text-sm md:text-base leading-relaxed text-left bg-[#0E0E14]/85 py-4 pr-5 rounded-r-xl">
+        &quot;I enjoy building systems that are efficient, understandable, and genuinely useful — whether
+        it&apos;s a custom-trained LLM, a developer tool, or a responsive caching client.&quot;
+      </blockquote>
+    </div>
+  </div>
+</section>

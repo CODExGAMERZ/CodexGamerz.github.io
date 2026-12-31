@@ -1,0 +1,42 @@
+---
+import { SITE } from '../data/site';
+import LiquidHeart from '../islands/LiquidHeart.svelte';
+
+const buildYear = new Date().getFullYear();
+---
+
+<footer class="relative py-3.5 border-t border-white/[0.06] bg-[#050507]/75 backdrop-blur-sm z-10">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-full border border-white/15 overflow-hidden bg-white flex-shrink-0">
+          <img
+            src={SITE.avatarPath}
+            alt={SITE.name}
+            width="24"
+            height="24"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <span class="text-xs font-mono text-[#A3A3A3]">
+          &copy; <span id="footer-year">{buildYear}</span> {SITE.name} ({SITE.handle}).
+        </span>
+      </div>
+
+      <div class="flex items-center gap-0.5 text-xs font-mono text-[#A3A3A3]">
+        <span>Built with</span>
+        <span class="-my-3 -mx-1.5 inline-flex">
+          <LiquidHeart client:visible />
+        </span>
+        <span>using Astro, Svelte, Three.js &amp; WebGL</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+</script>
